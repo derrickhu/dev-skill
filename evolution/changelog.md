@@ -1,5 +1,11 @@
 # Skill 研发体系演进日志
 
+## 2026-12-01 — v1.3.0 沉淀竖屏视口标准与 2D 纸娃娃 IK 骨骼动作体系
+
+- **新增 `02-engine/portrait-minigame-standard`**：沉淀 9:16 / 1080×1920 竖屏标准底座（双相机清屏 + Pillarbox + 居中 `Phone` 容器 + 三分辨率实机验收）。
+- **新增 `02-engine/paperdoll-2d-ik-rig`**：沉淀自 `code_4`（《暗影锻锋》）的 Spine 级 2D 换装纸娃娃工程标准（6 段解剖无缝衔接、2-Bone Analytical IK 四肢屈伸、物理 Foot-Lock 零滑步接地步态、3/4 朝右肩后扛剑与手剑一体层级切换、四拍爆发挥砍、以及连续 8 帧+2.5 倍特写质检 SOP）。
+- 同步更新 `gamedev-router` 意图表与 `registry.json`，路由回归 100%。
+
 ## 2026-12-01 — v1.2.0 回流本机实战经验增强现有 Skill（A 类）
 
 不新增顶层 Skill，全部下沉到既有 Skill 的 `references/` 并升级 SKILL/meta/evals：

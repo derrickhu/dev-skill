@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-01 22:47:46",
+  "generated_at": "2026-12-02 00:00:18",
   "stats": {
-    "total_skills": 28,
-    "active_skills": 27,
-    "cursor_synced_skills": 27,
+    "total_skills": 30,
+    "active_skills": 29,
+    "cursor_synced_skills": 29,
     "archived_skills": 1,
     "global_rules": 4,
-    "relation_edges": 75
+    "relation_edges": 83
   },
   "layers": {
     "00-meta": [
@@ -25,7 +25,9 @@
     "02-engine": [
       "gameplay-feel-juice",
       "minigame-ui-ux",
+      "paperdoll-2d-ik-rig",
       "pixijs-ts-minigame",
+      "portrait-minigame-standard",
       "unity-tuanjie"
     ],
     "03-art-audio": [
@@ -88,7 +90,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/00-meta/gamedev-router",
-      "md_lines": 62,
+      "md_lines": 64,
       "scripts": [],
       "relations": {
         "related": [
@@ -528,6 +530,67 @@
       "last_audited": "2026-12-01"
     },
     {
+      "id": "paperdoll-2d-ik-rig",
+      "layer": "02-engine",
+      "category": "engine",
+      "kind": "capability_uplift",
+      "lifecycle": "active",
+      "version": "1.0.0",
+      "summary": "2D 纸娃娃实时热换装骨骼标准：2-Bone Analytical IK 四肢屈伸、物理 Foot-Lock 零滑步接地步态、解剖学无缝衔接与四拍爆发挥砍",
+      "description": "Build Spine-grade 2D paperdoll character rigs with live equipment hot-swapping, 2-Bone Analytical IK limbs, physics Foot-Lock grounded walk cycles, seamless anatomical limb/pelvis connections, and 4-beat explosive melee attacks across Unity/Tuanjie and PixiJS. Use when building or fixing 2D modular characters, equipment dress-up rigs, floating/sliding walk cycles, disconnected legs/boots gaps, stiff weapon swings, or 3/4-view sword-carrying poses.",
+      "keywords": [
+        "纸娃娃",
+        "paperdoll",
+        "2-bone ik",
+        "foot-lock",
+        "走路发飘",
+        "走路滑步",
+        "换装骨骼",
+        "断腿留空",
+        "屈膝屈肘",
+        "挥剑动作",
+        "扛剑姿势",
+        "paperdoll-2d-ik-rig"
+      ],
+      "engines": [
+        "unity-tuanjie",
+        "pixijs-ts"
+      ],
+      "platforms": [
+        "wechat",
+        "douyin",
+        "taptap",
+        "kuaishou",
+        "huawei",
+        "web"
+      ],
+      "cursor_sync": true,
+      "path": "skills/02-engine/paperdoll-2d-ik-rig",
+      "md_lines": 80,
+      "scripts": [],
+      "relations": {
+        "depends_on": [],
+        "related": [
+          "unity-tuanjie",
+          "pixijs-ts-minigame",
+          "gameplay-feel-juice"
+        ],
+        "verify_with": [
+          "game-qa-verification"
+        ]
+      },
+      "grounding": {
+        "truth_sources": [
+          "code_4/Assets/Scripts/Game/HeroRigView.cs",
+          "code_4/Assets/Scripts/Game/ArtLib.cs",
+          "code_4/Assets/Scripts/Game/BattleStageView.cs",
+          "code_4/Assets/Scripts/Sim/BattleSim.cs"
+        ],
+        "rules": []
+      },
+      "last_audited": "2026-12-01"
+    },
+    {
       "id": "pixijs-ts-minigame",
       "layer": "02-engine",
       "category": "engine",
@@ -586,6 +649,65 @@
         "rules": [
           "build-after-change.mdc"
         ]
+      },
+      "last_audited": "2026-12-01"
+    },
+    {
+      "id": "portrait-minigame-standard",
+      "layer": "02-engine",
+      "category": "engine",
+      "kind": "studio_workflow",
+      "lifecycle": "active",
+      "version": "1.0.0",
+      "summary": "手机竖屏小游戏（9:16 / 1080x1920）统一视口、相机 Pillarbox、UI Phone 容器与全面屏安全区工程标准",
+      "description": "Enforce the studio portrait mobile minigame viewport, camera, and UI adaptation standard (9:16 / 1080x1920) across Unity/Tuanjie and PixiJS projects. Use when creating a new portrait game, fixing hidden characters or clipped battlefields in widescreen editors (16:9 / 4K / iPad), configuring Camera.rect pillarboxing, building the centered Phone UI container, handling tall phone safe areas (20:9 / 21:9), or auditing multi-resolution portrait layout compliance.",
+      "keywords": [
+        "竖屏标准",
+        "手机竖屏",
+        "竖屏游戏",
+        "9:16",
+        "pillarbox",
+        "phone容器",
+        "camera.rect",
+        "看不到人物",
+        "横屏遮挡",
+        "竖屏适配",
+        "portrait-minigame-standard"
+      ],
+      "engines": [
+        "unity-tuanjie",
+        "pixijs-ts"
+      ],
+      "platforms": [
+        "wechat",
+        "douyin",
+        "taptap",
+        "kuaishou",
+        "huawei",
+        "web"
+      ],
+      "cursor_sync": true,
+      "path": "skills/02-engine/portrait-minigame-standard",
+      "md_lines": 95,
+      "scripts": [],
+      "relations": {
+        "depends_on": [],
+        "related": [
+          "minigame-ui-ux",
+          "unity-tuanjie",
+          "pixijs-ts-minigame"
+        ],
+        "verify_with": [
+          "game-qa-verification"
+        ]
+      },
+      "grounding": {
+        "truth_sources": [
+          "code_3/Assets/Scripts/Game/Ui.cs",
+          "code_3/Assets/Scripts/Game/GameFlow.cs",
+          "code_4/Assets/Scripts/Game/PortraitViewport.cs"
+        ],
+        "rules": []
       },
       "last_audited": "2026-12-01"
     },
@@ -1546,6 +1668,26 @@
       "to": "taptap-minigame-adapt"
     },
     {
+      "from": "paperdoll-2d-ik-rig",
+      "type": "related",
+      "to": "unity-tuanjie"
+    },
+    {
+      "from": "paperdoll-2d-ik-rig",
+      "type": "related",
+      "to": "pixijs-ts-minigame"
+    },
+    {
+      "from": "paperdoll-2d-ik-rig",
+      "type": "related",
+      "to": "gameplay-feel-juice"
+    },
+    {
+      "from": "paperdoll-2d-ik-rig",
+      "type": "verify_with",
+      "to": "game-qa-verification"
+    },
+    {
       "from": "pixijs-ts-minigame",
       "type": "related",
       "to": "taptap-minigame-adapt"
@@ -1567,6 +1709,26 @@
     },
     {
       "from": "pixijs-ts-minigame",
+      "type": "verify_with",
+      "to": "game-qa-verification"
+    },
+    {
+      "from": "portrait-minigame-standard",
+      "type": "related",
+      "to": "minigame-ui-ux"
+    },
+    {
+      "from": "portrait-minigame-standard",
+      "type": "related",
+      "to": "unity-tuanjie"
+    },
+    {
+      "from": "portrait-minigame-standard",
+      "type": "related",
+      "to": "pixijs-ts-minigame"
+    },
+    {
+      "from": "portrait-minigame-standard",
       "type": "verify_with",
       "to": "game-qa-verification"
     },

@@ -32,6 +32,8 @@ description: >-
 | 立项方案、系统策划、品类避坑参考（`references/`） | `game-design-doc` |
 | 白盒原型快验、六层品质底线、运行包 Done Gate | `game-prototype-floors` |
 | 数值公式、经济循环、养成曲线、自动化仿真 | `game-balance-economy` |
+| 手机竖屏 9:16 视口标准、双相机 Pillarbox、居中 Phone 容器、防横屏遮挡 | `portrait-minigame-standard` |
+| 2D 纸娃娃实时热换装骨骼、2-Bone IK 四肢屈伸、Foot-Lock 零滑步步态、爆发挥砍 | `paperdoll-2d-ik-rig` |
 | 竖屏安全区、小游戏胶囊避让、uGUI/Pixi UI 规范、参考 UI 拆解 | `minigame-ui-ux` |
 | 打击感、顿帧、震屏、受击反馈、对象池缓动 | `gameplay-feel-juice` |
 | 生图、生 BGM、生视频、TTS 配音 | `vertex-media` |

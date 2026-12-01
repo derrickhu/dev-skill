@@ -1,6 +1,7 @@
 {
   "version": "1.0.0",
   "updated_at": "2026-12-01",
+  "note": "v1.2.0 已完成 A 类 references 回流；B 类新 Skill（宣发/VFX/3D/Godot）仍 open 待评审",
   "items": [
     {
       "id": "EV-001",
@@ -32,11 +33,13 @@
     {
       "id": "EV-004",
       "priority": "P2",
-      "status": "open",
+      "status": "done",
       "target_layer": "04-platform",
       "title": "wechat-minigame-export 泛化支持 code_3 与其它团结工程",
       "trigger_reason": "当前影子工程路径硬编码为 code_2，可参数化支持任意团结工程",
-      "proposed_skill": "wechat-minigame-export"
+      "proposed_skill": "wechat-minigame-export",
+      "resolved_in": "v1.2.0",
+      "resolution_note": "新增 references/parameterized-export.md，SKILL 改为任意工程模板 + code_2 对照命令"
     },
     {
       "id": "EV-005",

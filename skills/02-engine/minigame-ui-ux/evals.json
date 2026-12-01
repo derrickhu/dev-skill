@@ -1,14 +1,14 @@
 {
   "skill_id": "minigame-ui-ux",
   "positive_prompts": [
-    "竖屏顶栏按钮被微信小游戏右上角胶囊按钮挡住了，帮我按安全区适配",
-    "梳理一下 uGUI 和 PixiJS 的 HUD 布局、触控热区与刘海屏避让"
+    "顶栏货币被微信胶囊挡住了，帮我调安全区",
+    "根据这张竞品截图拆解大面积配色和可借用的 HUD 布局"
   ],
   "negative_prompts": [
-    "用 Vertex 生成一张 16:9 宣传海报"
+    "生成一条 ElevenLabs 点击音效"
   ],
   "assertions": [
-    "顶部避让 safeArea 与右上角胶囊，底部避让 Home 指示条",
-    "事件驱动刷新 UI，禁止每帧重建 Text"
+    "胶囊全 0 不缓存；top = max(胶囊下沿, statusBar)",
+    "参考 UI 按 ui-case-method 拆解大面积 vs 点缀色"
   ]
 }

@@ -4,8 +4,8 @@
   "category": "art-audio",
   "kind": "studio_workflow",
   "lifecycle": "active",
-  "version": "1.1.0",
-  "summary": "端到端游戏美术资产管线：Prompt 设计 → Vertex 生图 → 宫格切图 → 抠图 → 裁边交付",
+  "version": "1.2.0",
+  "summary": "端到端美术管线 + 提示词硬经验、精灵表 QC、分层地图与等距装修参考",
   "keywords": [
     "美术管线",
     "宫格",
@@ -15,7 +15,13 @@
     "道具图标",
     "ui资产",
     "批量出图",
-    "game_assets"
+    "game_assets",
+    "提示词",
+    "实物色",
+    "精灵表",
+    "分层地图",
+    "等距装修",
+    "scale_profile"
   ],
   "engines": [
     "any"

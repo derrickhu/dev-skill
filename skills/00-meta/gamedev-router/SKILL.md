@@ -32,18 +32,19 @@ description: >-
 | 立项方案、系统策划、品类避坑参考（`references/`） | `game-design-doc` |
 | 白盒原型快验、六层品质底线、运行包 Done Gate | `game-prototype-floors` |
 | 数值公式、经济循环、养成曲线、自动化仿真 | `game-balance-economy` |
-| 竖屏安全区、小游戏胶囊避让、uGUI/Pixi UI 规范 | `minigame-ui-ux` |
+| 竖屏安全区、小游戏胶囊避让、uGUI/Pixi UI 规范、参考 UI 拆解 | `minigame-ui-ux` |
 | 打击感、顿帧、震屏、受击反馈、对象池缓动 | `gameplay-feel-juice` |
 | 生图、生 BGM、生视频、TTS 配音 | `vertex-media` |
-| 宫格出图、切图、抠图、裁边交付整套美术资产 | `game-art-pipeline` + `remove-background` |
+| 宫格出图、切图、抠图、裁边；精灵表/分层地图/等距装修参考 | `game-art-pipeline` + `remove-background` |
 | 角色逐帧走路/飞行动画、展示台队列 | `game-anim-pipeline` |
 | 短音效（点击/受击/技能/拾取） | `game-sfx-gen` |
-| 团结引擎微信导出（不关 GUI 编辑器） | `wechat-minigame-export` |
+| Pixi 微信/鸿蒙真机、点不了、Loading、新手指引 | `pixijs-ts-minigame`（读其 `references/`） |
+| 团结引擎微信导出（不关 GUI 编辑器；任意工程影子目录） | `wechat-minigame-export` |
 | 微信开发者工具报错、80051、启动诊断日志 | `wechat-devtools-logs` |
 | TapTap 真机黑屏、裸 JSC 适配、WeTest 准入 | `taptap-minigame-adapt` |
-| 首包超限、分包、ArtCdn 图包、CDN 上传 | `minigame-cdn-subpkg` |
-| 微信/抖音/TapTap/快手/华为多端打包 | `minigame-multiplatform-build` |
-| 本地/云存档迁移、CloudBase 云函数、激励视频广告 | `minigame-save-liveops` |
+| 首包超限、分包、ArtCdn 图包、CDN 上传与构建前 dry-run | `minigame-cdn-subpkg` |
+| 微信/抖音/TapTap/快手/华为多端打包与渠道差异 | `minigame-multiplatform-build` |
+| 本地/云存档迁移、CloudBase、激励视频 multiton、转发、GM | `minigame-save-liveops` |
 | 疑难 Bug、黑屏/闪退/状态异常四阶段根因排错 | `systematic-debugging` |
 | 构建验证、无头编译、单测、交付前新鲜证据自检 | `game-qa-verification` |
 | 掉帧、卡顿、内存爆、DrawCall、图集优化 | `game-perf-memory` |

@@ -4,7 +4,8 @@ description: >-
   End-to-end game art asset pipeline: design prompts, generate images with
   Vertex AI (vertex-media), split grids, remove backgrounds, crop/trim, and
   deliver final assets. Use when the user asks to generate game art, character
-  sprites, item icons, UI assets, or batch image asset production for games.
+  sprites, item icons, UI assets, map/prop sheets, iso deco art, or batch image
+  asset production for games.
 ---
 
 # Game Art Pipeline（端到端游戏美术资产管线）
@@ -13,103 +14,75 @@ description: >-
 
 ## 目录约定
 
-Prompt 留在**游戏工程源码仓**；过程图与成品图统一存**美术资产仓**：
-
 ```
 {WORKSPACE}/docs/prompt/                      # Prompt 文本（工程内）
 
-/Users/huyi/dk_proj/game_assets/{PROJECT}/assets/
+../game_assets/{PROJECT}/assets/
 ├── raw/                                      # 原始生成图
 ├── split/                                    # 切格单图
 ├── nobg/                                     # 透明底 PNG
 └── final/                                    # 裁边成品，可直接进工程
 ```
 
-- 美术资产仓：`/Users/huyi/dk_proj/game_assets`（Git LFS，勿用旧路径）
-- 最终交付位置遵循工程结构（如 Unity `Assets/Resources/Art` / `Assets/ArtCdn`，PixiJS `minigame/images/`）
-- 美术质量优先，不得为压首包降低分辨率或删帧，大图走 CDN（见 `rules/art-quality-over-package-size.mdc`）
+- 美术资产仓默认在工作区旁路 `game_assets`（Git LFS）；确认前不进游戏仓。
+- 最终交付遵循工程结构（Unity `Assets/Resources/Art` / `Assets/ArtCdn`，PixiJS `minigame/images/` 等）。
+- 美术质量优先，大图走 CDN（见 `rules/art-quality-over-package-size.mdc`）。
+
+## 提示词与专项 references
+
+动手前先读：
+
+- [references/prompt-hard-rules.md](references/prompt-hard-rules.md) — 禁否定句、实物色、参考图防主体污染
+- [references/sprite-sheet-qc.md](references/sprite-sheet-qc.md) — 精灵表网格/锚定/scale_profile
+- [references/map-layered-pipeline.md](references/map-layered-pipeline.md) — 可玩分层地图合同
+- [references/iso-deco-room-art.md](references/iso-deco-room-art.md) — 等距房壳与家具
+
+抠图选型见 `remove-background` 的 `model-selection` 参考页。
 
 ## 执行步骤
 
 ### Step 1: 设计 Prompt 并存档
 
 1. 先检查当前工程 `docs/` 的美术风格规范或已有参考图。
-2. 编写结构化 Prompt：宫格布局（如 `3 columns x 2 rows, 6 panels`）、统一风格、逐格主体描述。
-3. **强制加否定词**：`NO TEXT, no labels, no captions, no writing anywhere in the image`。
-4. 使用参考图时明确写出：只借鉴构图/光影/风格，不抄参考图文字。
+2. 编写结构化 Prompt：宫格布局、统一风格、逐格主体（正面描述）。
+3. 末尾元约束可加 `NO TEXT, no labels, no captions, no writing anywhere in the image`；主体句不要写「不要 X」。
+4. 参考图只借鉴构图/光影/风格，不抄参考内容与文字。
 5. 保存到 `{WORKSPACE}/docs/prompt/{task_name}_prompt.txt`。
 
 ### Step 2: 生图（Vertex AI 优先）
 
-生图一律优先调用 `vertex-media`（模型按其决策表选，微信小游戏日常用 `gemini-2.5-flash-image`，同角色多张保一致用 `gemini-3-pro-image`，含可读字宣传图用 `gemini-nano-banana-2.1`）。
-
 ```bash
-# 生成前先确认可用模型
 python3 ~/.cursor/skills/vertex-media/scripts/list_media.py image
 
-# 常规生图
 python3 ~/.cursor/skills/vertex-media/scripts/generate.py image \
   --prompt-file {WORKSPACE}/docs/prompt/{task_name}_prompt.txt \
   --output {ASSETS}/raw/{task_name}.png \
   --model gemini-2.5-flash-image \
   --aspect-ratio 3:4
-
-# 带参考图
-python3 ~/.cursor/skills/vertex-media/scripts/generate.py image \
-  --prompt-file {WORKSPACE}/docs/prompt/{task_name}_prompt.txt \
-  --image {REFERENCE_IMAGE} \
-  --output {ASSETS}/raw/{task_name}.png \
-  --model gemini-3-pro-image \
-  --aspect-ratio 16:9
 ```
 
-- 比例参考：`1:1` 图标/方形宫格，`3:4` 竖版宫格，`4:3` 横版宫格，`9:16` 竖版背景。
-- 仅当 Vertex 因代理或配额重试后仍失败时，才回退 Cursor 内置 `GenerateImage`；禁止回退已归档的 `gemini-image-gen`。
+带参考图加 `--image`。模型按 `vertex-media` 决策表选。仅当 Vertex 重试仍失败才回退 Cursor `GenerateImage`；禁止回退已归档的 `gemini-image-gen`。
 
-### Step 3: 宫格切图
+### Step 3–5: 切图 / 抠图 / 裁边
 
 ```bash
 python3 ~/.cursor/skills/game-art-pipeline/scripts/split_grid.py \
-  {ASSETS}/raw/{task_name}.png {COLS} {ROWS} \
-  -o {ASSETS}/split/ \
-  --names name1,name2,name3,...
-```
+  {ASSETS}/raw/{task_name}.png {COLS} {ROWS} -o {ASSETS}/split/ --names a,b,c
 
-- `--pick 0,2,4,5`：只取指定索引格子（应对 AI 多生成重复格的情况）
-- `--margin 4`：裁去网格边框（默认 4px）
-
-### Step 4: 批量抠图
-
-调用 `remove-background`（强制 CPU 多线程，禁止 CoreML）：
-
-```bash
-# 卡通/二次元/彩底（快、默认）
 python3 ~/.cursor/skills/remove-background/scripts/rembg_batch.py \
-  {ASSETS}/split/ -o {ASSETS}/nobg/ -m isnet-anime
+  {ASSETS}/split/ -o {ASSETS}/nobg/ -m isnet-anime   # 或 birefnet-general
 
-# 白底、写实或 isnet-anime 边缘残缺时
-python3 ~/.cursor/skills/remove-background/scripts/rembg_batch.py \
-  {ASSETS}/split/ -o {ASSETS}/nobg/ -m birefnet-general-lite
-```
-
-### Step 5: 裁边与留白
-
-```bash
 python3 ~/.cursor/skills/game-art-pipeline/scripts/crop_trim.py \
   {ASSETS}/nobg/ -o {ASSETS}/final/ --padding 4
 ```
 
 ### Step 6: 验收与交付
 
-1. 用读图工具抽检成品图边缘、透明通道、风格一致性与无残留文字。
-2. 拷贝到目标工程目录，并按工程规范更新导入配置或 CDN 清单：
-
-```bash
-cp {ASSETS}/final/*.png {PROJECT_DIR}/{target_path}/
-```
+1. 读图抽检边缘、透明通道、风格一致、无残留文字。
+2. 拷贝到目标工程目录并跑工程构建/导入检查。
 
 ## 常见避坑
 
-- 同类图标/道具尽量放同一张宫格一次出图，比逐张生成风格一致得多。
-- 抠图边缘有白边或误抠主体时，切换 `birefnet-general-lite` 或 `birefnet-general`。
-- 交付后务必按工程规则执行构建/导入检查，确认游戏里实际可加载。
+- 同类图标尽量同一宫格一次出图。
+- 抠图边缘残缺时切换模型（见 remove-background 选型表）。
+- 交付后务必按工程规则 build / CDN 预检。

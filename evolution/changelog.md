@@ -1,5 +1,18 @@
 # Skill 研发体系演进日志
 
+## 2026-12-01 — v1.2.0 回流本机实战经验增强现有 Skill（A 类）
+
+不新增顶层 Skill，全部下沉到既有 Skill 的 `references/` 并升级 SKILL/meta/evals：
+
+- **`pixijs-ts-minigame`**：微信/鸿蒙真机运行时、Tutorial 三件套、踩坑速查。
+- **`minigame-save-liveops`**：云存档竞态、`multiton` 激励广告、启动转发、GM 四层封锁。
+- **`minigame-ui-ux`**：胶囊/安全区真机细则、UI 案例拆解方法。
+- **`game-art-pipeline` / `remove-background`**：提示词三条硬经验、精灵表 QC、分层地图、等距装修、抠图选型红线。
+- **`unity-tuanjie` / `wechat-minigame-export`**：微信工程前置清单、`-buildTarget`、任意工程参数化影子导出。
+- **`minigame-multiplatform-build` / `minigame-cdn-subpkg`**：先 tt 后 wx、抖音差异、CDN dry-run 与 Hook 模板。
+- **`game-balance-economy`**：日产出预算与 `[balance]` 调参检查清单。
+- 同步更新 `gamedev-router` 意图表；`EV-004`（导出泛化）在参数化参考中落地。
+
 ## 2026-12-01 — v1.1.0 融合业界顶级研发 Skill（superpowers / Unity 官方 / awesome-gamedev / skill-creator）
 
 - **补齐工程纪律层**（融合 `obra/superpowers`）：

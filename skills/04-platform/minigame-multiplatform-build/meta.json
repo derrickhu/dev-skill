@@ -4,8 +4,8 @@
   "category": "platform",
   "kind": "studio_workflow",
   "lifecycle": "active",
-  "version": "1.0.0",
-  "summary": "微信/抖音/TapTap/快手/华为多平台隔离配置、编译常量分流与版本水印打包",
+  "version": "1.1.0",
+  "summary": "多平台隔离构建、先 tt 后 wx、抖音/华为渠道差异与版本水印打包",
   "keywords": [
     "多平台构建",
     "多端打包",
@@ -14,7 +14,15 @@
     "pack-taptap",
     "vite_platform",
     "build:taptap",
-    "build:douyin"
+    "build:douyin",
+    "先tt后wx",
+    "渠道差异",
+    "templateId",
+    "612x489",
+    "平台检测",
+    "抖音登录",
+    "走进了微信",
+    "先 tt"
   ],
   "engines": [
     "pixijs-ts"
@@ -33,7 +41,8 @@
     ],
     "related": [
       "taptap-minigame-adapt",
-      "minigame-cdn-subpkg"
+      "minigame-cdn-subpkg",
+      "minigame-save-liveops"
     ]
   },
   "grounding": {

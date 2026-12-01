@@ -4,8 +4,8 @@
   "category": "engine",
   "kind": "capability_uplift",
   "lifecycle": "active",
-  "version": "1.0.0",
-  "summary": "移动端小游戏竖屏安全区、微信/抖音胶囊按钮避让、触控热区与 uGUI/PixiJS UI 规范",
+  "version": "1.1.0",
+  "summary": "竖屏安全区、胶囊避让真机细则、触控热区、uGUI/Pixi UI 与参考案例拆解方法",
   "keywords": [
     "安全区",
     "胶囊按钮",
@@ -17,7 +17,11 @@
     "触控热区",
     "ugui适配",
     "竖屏适配",
-    "minigame-ui-ux"
+    "minigame-ui-ux",
+    "menuRect",
+    "safeArea",
+    "UI案例",
+    "配色拆解"
   ],
   "engines": [
     "any"

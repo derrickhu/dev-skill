@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-01 09:18:54",
+  "generated_at": "2026-12-01 22:47:46",
   "stats": {
     "total_skills": 28,
     "active_skills": 27,
     "cursor_synced_skills": 27,
     "archived_skills": 1,
     "global_rules": 4,
-    "relation_edges": 71
+    "relation_edges": 75
   },
   "layers": {
     "00-meta": [
@@ -68,8 +68,8 @@
       "category": "meta",
       "kind": "meta",
       "lifecycle": "active",
-      "version": "1.1.0",
-      "summary": "分层游戏研发技能总路由器，按工程指纹与任务意图组合最少必要 Skill",
+      "version": "1.1.1",
+      "summary": "分层技能总路由（含 Pixi 真机/存档广告/美术 references 意图）",
       "description": "Route game development tasks across the layered dev-skill system by detecting the target engine, platform, and task intent, then loading only the matching skills in priority order. Use when starting a cross-cutting game dev task, switching projects, or when unsure which specialized skill in dev-skill to apply.",
       "keywords": [
         "路由",
@@ -88,7 +88,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/00-meta/gamedev-router",
-      "md_lines": 61,
+      "md_lines": 62,
       "scripts": [],
       "relations": {
         "related": [
@@ -248,9 +248,9 @@
       "category": "design",
       "kind": "capability_uplift",
       "lifecycle": "active",
-      "version": "1.0.0",
-      "summary": "战斗伤害公式、波次难度曲线、局外养成资源循环与自动化数值仿真调优",
-      "description": "Design, tune, and verify game math, combat formulas, wave/level difficulty curves, and meta-game resource economies using deterministic scripts or unit tests. Use when balancing damage, HP, gacha odds, progression pacing, resource sinks/sources, or running combat/economy simulations.",
+      "version": "1.1.0",
+      "summary": "战斗/经济数值调优、日产出预算检查清单与 [balance] 调参记录格式",
+      "description": "Design, tune, and verify game math, combat formulas, wave/level difficulty curves, and meta-game resource economies using deterministic scripts or unit tests. Use when balancing damage, HP, gacha odds, progression pacing, resource sinks/sources, daily economy budgets, or running combat/economy simulations.",
       "keywords": [
         "数值平衡",
         "经济循环",
@@ -259,7 +259,15 @@
         "波次难度",
         "抽卡概率",
         "数值仿真",
-        "balance"
+        "balance",
+        "日产出",
+        "防刷",
+        "调参记录",
+        "dailyTarget",
+        "检查清单",
+        "广告领金币",
+        "领金币",
+        "经济检查"
       ],
       "engines": [
         "any"
@@ -269,7 +277,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/01-design/game-balance-economy",
-      "md_lines": 39,
+      "md_lines": 43,
       "scripts": [],
       "relations": {
         "verify_with": [
@@ -472,9 +480,9 @@
       "category": "engine",
       "kind": "capability_uplift",
       "lifecycle": "active",
-      "version": "1.0.0",
-      "summary": "移动端小游戏竖屏安全区、微信/抖音胶囊按钮避让、触控热区与 uGUI/PixiJS UI 规范",
-      "description": "Design and implement mobile minigame HUD, menus, and layouts across Unity uGUI and PixiJS: portrait safe areas, WeChat/Douyin capsule button avoidance, touch targets, visual hierarchy, and event-driven HUD updates. Use when building or fixing game UI panels, HUD scaling, or layout overlap issues.",
+      "version": "1.1.0",
+      "summary": "竖屏安全区、胶囊避让真机细则、触控热区、uGUI/Pixi UI 与参考案例拆解方法",
+      "description": "Design and implement mobile minigame HUD, menus, and layouts across Unity uGUI and PixiJS: portrait safe areas, WeChat/Douyin capsule button avoidance, touch targets, visual hierarchy, UI case analysis method, and event-driven HUD updates. Use when building or fixing game UI panels, HUD scaling, layout overlap, or learning from reference game UIs.",
       "keywords": [
         "安全区",
         "胶囊按钮",
@@ -486,7 +494,11 @@
         "触控热区",
         "ugui适配",
         "竖屏适配",
-        "minigame-ui-ux"
+        "minigame-ui-ux",
+        "menuRect",
+        "safeArea",
+        "UI案例",
+        "配色拆解"
       ],
       "engines": [
         "any"
@@ -500,7 +512,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/02-engine/minigame-ui-ux",
-      "md_lines": 32,
+      "md_lines": 39,
       "scripts": [],
       "relations": {
         "related": [
@@ -521,9 +533,9 @@
       "category": "engine",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.0.0",
-      "summary": "PixiJS + TypeScript + Vite 多端小游戏架构、职责解耦与 Vitest 验证规范",
-      "description": "Develop, refactor, test, and build PixiJS + TypeScript + Vite minigame projects (such as xiaochu2, game2D_huahua, code_1, caizhu-rosa, jiancai-rosa). Use when writing PixiJS scenes/UI/battle code, enforcing module decoupling, fixing TypeScript types, or running Vite builds and Vitest.",
+      "version": "1.1.0",
+      "summary": "PixiJS + TS + Vite 架构解耦、微信/鸿蒙真机运行时、新手指引与 Vitest 验证",
+      "description": "Develop, refactor, test, and build PixiJS + TypeScript + Vite minigame projects (such as xiaochu2, game2D_huahua, code_1, caizhu-rosa, jiancai-rosa, srpg-rosa). Use when writing PixiJS scenes/UI/battle code, WeChat/HarmonyOS runtime fixes, tutorial overlays, module decoupling, TypeScript types, or Vite/Vitest builds.",
       "keywords": [
         "pixi",
         "pixijs",
@@ -533,7 +545,14 @@
         "xiaochu2",
         "huahua",
         "职责解耦",
-        "typecheck"
+        "typecheck",
+        "鸿蒙",
+        "harmony",
+        "新手指引",
+        "tutorial",
+        "mapPositionToPoint",
+        "unsafe-eval",
+        "Loading"
       ],
       "engines": [
         "pixijs-ts"
@@ -547,12 +566,14 @@
       ],
       "cursor_sync": true,
       "path": "skills/02-engine/pixijs-ts-minigame",
-      "md_lines": 39,
+      "md_lines": 60,
       "scripts": [],
       "relations": {
         "related": [
           "taptap-minigame-adapt",
-          "minigame-multiplatform-build"
+          "minigame-multiplatform-build",
+          "minigame-save-liveops",
+          "minigame-ui-ux"
         ],
         "verify_with": [
           "game-qa-verification"
@@ -574,9 +595,9 @@
       "category": "engine",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.0.0",
-      "summary": "团结/Unity 2022.3 LTS C#、uGUI、ArtCdn AssetBundle 与无头编检规范",
-      "description": "Develop, structure, compile-check, and manage assets for Tuanjie/Unity 2022.3 LTS minigame projects (such as code_2, code_3, game2D_cat, black-rosa, srpg-rosa). Use when writing Unity C# scripts, uGUI/Sprite code, ArtImporter rules, ArtCdn AssetBundles, Editor tools, or running Tuanjie batchmode checks.",
+      "version": "1.1.0",
+      "summary": "团结/Unity 2022.3 C#、ArtCdn、无头编检与微信工程前置清单",
+      "description": "Develop, structure, compile-check, and manage assets for Tuanjie/Unity 2022.3 LTS minigame projects (such as code_2, code_3, game2D_cat, black-rosa, srpg-rosa). Use when writing Unity C# scripts, uGUI/Sprite code, ArtImporter rules, ArtCdn AssetBundles, Editor tools, WeChat project setup, or running Tuanjie batchmode checks.",
       "keywords": [
         "unity",
         "团结",
@@ -588,7 +609,11 @@
         "monobehaviour",
         "code_2",
         "code_3",
-        "game2d_cat"
+        "game2d_cat",
+        "buildTarget",
+        "WeixinMiniGame",
+        "activeSubplatform",
+        "WX.InitSDK"
       ],
       "engines": [
         "unity-tuanjie"
@@ -599,7 +624,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/02-engine/unity-tuanjie",
-      "md_lines": 42,
+      "md_lines": 43,
       "scripts": [],
       "relations": {
         "related": [
@@ -675,9 +700,9 @@
       "category": "art-audio",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.1.0",
-      "summary": "端到端游戏美术资产管线：Prompt 设计 → Vertex 生图 → 宫格切图 → 抠图 → 裁边交付",
-      "description": "End-to-end game art asset pipeline: design prompts, generate images with Vertex AI (vertex-media), split grids, remove backgrounds, crop/trim, and deliver final assets. Use when the user asks to generate game art, character sprites, item icons, UI assets, or batch image asset production for games.",
+      "version": "1.2.0",
+      "summary": "端到端美术管线 + 提示词硬经验、精灵表 QC、分层地图与等距装修参考",
+      "description": "End-to-end game art asset pipeline: design prompts, generate images with Vertex AI (vertex-media), split grids, remove backgrounds, crop/trim, and deliver final assets. Use when the user asks to generate game art, character sprites, item icons, UI assets, map/prop sheets, iso deco art, or batch image asset production for games.",
       "keywords": [
         "美术管线",
         "宫格",
@@ -687,7 +712,13 @@
         "道具图标",
         "ui资产",
         "批量出图",
-        "game_assets"
+        "game_assets",
+        "提示词",
+        "实物色",
+        "精灵表",
+        "分层地图",
+        "等距装修",
+        "scale_profile"
       ],
       "engines": [
         "any"
@@ -697,7 +728,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/03-art-audio/game-art-pipeline",
-      "md_lines": 115,
+      "md_lines": 88,
       "scripts": [
         "crop_trim.py",
         "split_grid.py"
@@ -770,9 +801,9 @@
       "category": "art-audio",
       "kind": "capability_uplift",
       "lifecycle": "active",
-      "version": "1.0.0",
-      "summary": "基于 rembg + BiRefNet / isnet-anime 的单张与批量透明底 PNG 抠图（禁用 CoreML）",
-      "description": "Remove image backgrounds to create transparent PNGs using rembg with BiRefNet deep learning models. Supports single and batch processing. Use when the user needs background removal, image cutout, transparent PNG generation, matting, or rembg usage.",
+      "version": "1.1.0",
+      "summary": "rembg 抠图入库红线与 isnet-anime / BiRefNet 选型（禁用 CoreML / 色键入库）",
+      "description": "Remove image backgrounds to create transparent PNGs using rembg with BiRefNet / isnet-anime models. Supports single and batch processing. Use when the user needs background removal, image cutout, transparent PNG generation, matting, or rembg usage for game assets.",
       "keywords": [
         "抠图",
         "去背景",
@@ -780,7 +811,10 @@
         "rembg",
         "birefnet",
         "isnet-anime",
-        "matting"
+        "matting",
+        "色键禁止",
+        "入库",
+        "birefnet-general-lite"
       ],
       "engines": [
         "any"
@@ -790,7 +824,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/03-art-audio/remove-background",
-      "md_lines": 62,
+      "md_lines": 48,
       "scripts": [
         "rembg_batch.py",
         "rembg_single.py"
@@ -867,9 +901,9 @@
       "category": "platform",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.0.0",
-      "summary": "小游戏首包/分包切分、Unity ArtCdn 按需图包与增量 CDN 上传治理",
-      "description": "Manage minigame initial package size, subpackages, Unity ArtCdn AssetBundles, and incremental CDN uploads without sacrificing art quality. Use when configuring subpackages, splitting first-package vs CDN assets, uploading StreamingAssets or image assets to CDN, or fixing 80051 size limit errors.",
+      "version": "1.1.0",
+      "summary": "首包/分包/ArtCdn 与构建前 CDN dry-run、打包 Hook 模板",
+      "description": "Manage minigame initial package size, subpackages, Unity ArtCdn AssetBundles, incremental CDN uploads, and pre-build CDN dry-run checks without sacrificing art quality. Use when configuring subpackages, splitting first-package vs CDN assets, uploading StreamingAssets, or fixing 80051 size limit errors.",
       "keywords": [
         "cdn",
         "分包",
@@ -878,7 +912,11 @@
         "upload_cdn",
         "cdn_scan",
         "subpackages",
-        "streamingassets"
+        "streamingassets",
+        "dry-run",
+        "hooks",
+        "preflight",
+        "manifest"
       ],
       "engines": [
         "any"
@@ -890,7 +928,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/04-platform/minigame-cdn-subpkg",
-      "md_lines": 38,
+      "md_lines": 40,
       "scripts": [],
       "relations": {
         "related": [
@@ -914,9 +952,9 @@
       "category": "platform",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.0.0",
-      "summary": "微信/抖音/TapTap/快手/华为多平台隔离配置、编译常量分流与版本水印打包",
-      "description": "Build and package multi-platform minigames across WeChat, Douyin, TapTap, Kuaishou, and Huawei using isolated platform configs, compile-time flags, and version-stamped zips. Use when running platform-specific builds, adding a new minigame channel, or packaging release zips for TapTap/Douyin/WeChat.",
+      "version": "1.1.0",
+      "summary": "多平台隔离构建、先 tt 后 wx、抖音/华为渠道差异与版本水印打包",
+      "description": "Build and package multi-platform minigames across WeChat, Douyin, TapTap, Kuaishou, and Huawei using isolated platform configs, compile-time flags, channel deltas (tt-before-wx, Douyin ads/share), and version-stamped zips. Use when running platform-specific builds, adding a new minigame channel, or packaging release zips.",
       "keywords": [
         "多平台构建",
         "多端打包",
@@ -925,7 +963,15 @@
         "pack-taptap",
         "vite_platform",
         "build:taptap",
-        "build:douyin"
+        "build:douyin",
+        "先tt后wx",
+        "渠道差异",
+        "templateId",
+        "612x489",
+        "平台检测",
+        "抖音登录",
+        "走进了微信",
+        "先 tt"
       ],
       "engines": [
         "pixijs-ts"
@@ -939,7 +985,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/04-platform/minigame-multiplatform-build",
-      "md_lines": 44,
+      "md_lines": 47,
       "scripts": [],
       "relations": {
         "depends_on": [
@@ -947,7 +993,8 @@
         ],
         "related": [
           "taptap-minigame-adapt",
-          "minigame-cdn-subpkg"
+          "minigame-cdn-subpkg",
+          "minigame-save-liveops"
         ]
       },
       "grounding": {
@@ -966,9 +1013,9 @@
       "category": "platform",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.0.0",
-      "summary": "小游戏版本化本地存档迁移、CloudBase 云函数/云存档、激励视频互斥与排行榜防刷",
-      "description": "Implement resilient minigame persistence, versioned save migration, CloudBase cloud functions/database sync, rewarded ad guards, and leaderboard integration across WeChat, Douyin, and TapTap. Use when designing save schemas, fixing lost progress, integrating rewarded video ads, or wiring CloudBase backend functions.",
+      "version": "1.1.0",
+      "summary": "版本化存档迁移、CloudBase 云存档竞态、微信激励 multiton、启动转发与 GM 真机封锁",
+      "description": "Implement resilient minigame persistence, versioned save migration, CloudBase cloud sync, rewarded ad guards (WeChat multiton), share-menu boot, GM-only-on-devtools, and leaderboard integration across WeChat, Douyin, and TapTap. Use when designing save schemas, fixing lost progress, tutorial completion flags, rewarded video ads, or CloudBase backends.",
       "keywords": [
         "存档",
         "云存档",
@@ -978,7 +1025,18 @@
         "广告防重入",
         "cloudbase",
         "排行榜",
-        "cloudfunctions"
+        "cloudfunctions",
+        "multiton",
+        "转发",
+        "showShareMenu",
+        "cacheOnly",
+        "tutorialCompleted",
+        "devtools",
+        "GM",
+        "三个激励",
+        "广告位",
+        "播第一个",
+        "激励广告位"
       ],
       "engines": [
         "any"
@@ -990,12 +1048,13 @@
       ],
       "cursor_sync": true,
       "path": "skills/04-platform/minigame-save-liveops",
-      "md_lines": 32,
+      "md_lines": 43,
       "scripts": [],
       "relations": {
         "related": [
           "minigame-multiplatform-build",
-          "minigame-release-compliance"
+          "minigame-release-compliance",
+          "pixijs-ts-minigame"
         ]
       },
       "grounding": {
@@ -1099,16 +1158,20 @@
       "category": "platform",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.0.0",
-      "summary": "不关闭团结 GUI 编辑器，通过影子工程 batchmode 导出微信小游戏",
-      "description": "Export the 宋江别慌张 (code_2) WeChat minigame without closing the open Tuanjie editor. Use when the user says 导出微信, 打微信包, 微信小游戏导出, or asks to run WxMiniGame.Export. Never kill or quit the GUI editor.",
+      "version": "1.1.0",
+      "summary": "不关 GUI，影子工程参数化导出任意团结微信小游戏并上传 CDN",
+      "description": "Export Tuanjie/Unity WeChat minigames via a shadow project without closing the open GUI editor. Use when the user says 导出微信, 打微信包, 微信小游戏导出, or asks to run WxMiniGame.Export for code_2/code_3/other Tuanjie projects. Never kill or quit the GUI editor.",
       "keywords": [
         "导出微信",
         "打微信包",
         "微信小游戏导出",
         "wxminigame",
         "影子工程",
-        "batchmode"
+        "batchmode",
+        "参数化",
+        "code_3",
+        "buildTarget",
+        "影子目录"
       ],
       "engines": [
         "unity-tuanjie"
@@ -1118,7 +1181,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/04-platform/wechat-minigame-export",
-      "md_lines": 53,
+      "md_lines": 65,
       "scripts": [],
       "relations": {
         "depends_on": [
@@ -1494,6 +1557,16 @@
     },
     {
       "from": "pixijs-ts-minigame",
+      "type": "related",
+      "to": "minigame-save-liveops"
+    },
+    {
+      "from": "pixijs-ts-minigame",
+      "type": "related",
+      "to": "minigame-ui-ux"
+    },
+    {
+      "from": "pixijs-ts-minigame",
       "type": "verify_with",
       "to": "game-qa-verification"
     },
@@ -1593,6 +1666,11 @@
       "to": "minigame-cdn-subpkg"
     },
     {
+      "from": "minigame-multiplatform-build",
+      "type": "related",
+      "to": "minigame-save-liveops"
+    },
+    {
       "from": "minigame-save-liveops",
       "type": "related",
       "to": "minigame-multiplatform-build"
@@ -1601,6 +1679,11 @@
       "from": "minigame-save-liveops",
       "type": "related",
       "to": "minigame-release-compliance"
+    },
+    {
+      "from": "minigame-save-liveops",
+      "type": "related",
+      "to": "pixijs-ts-minigame"
     },
     {
       "from": "taptap-minigame-adapt",

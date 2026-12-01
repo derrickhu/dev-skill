@@ -2,13 +2,14 @@
   "skill_id": "game-art-pipeline",
   "positive_prompts": [
     "走完整美术管线批量做 6 个装备道具图标，宫格出图切图抠图裁边",
-    "给新项目批量产出 UI 资产并放到 game_assets"
+    "给新项目批量产出 UI 资产并放到 game_assets",
+    "写道具生图提示词，颜色要稳、不要否定句"
   ],
   "negative_prompts": [
     "把角色第 0 帧做成 8 帧走路循环动画"
   ],
   "assertions": [
-    "Prompt 包含 NO TEXT 约束",
+    "主体描述用正面句 + 实物色；末尾可保留 NO TEXT 元约束",
     "按 raw -> split -> nobg -> final 流水线交付并抽检透明边缘"
   ]
 }

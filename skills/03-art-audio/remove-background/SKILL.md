@@ -1,11 +1,19 @@
 ---
 name: remove-background
-description: Remove image backgrounds to create transparent PNGs using rembg with BiRefNet deep learning models. Supports single and batch processing. Use when the user needs background removal, image cutout, transparent PNG generation, matting, or rembg usage.
+description: Remove image backgrounds to create transparent PNGs using rembg with BiRefNet / isnet-anime models. Supports single and batch processing. Use when the user needs background removal, image cutout, transparent PNG generation, matting, or rembg usage for game assets.
 ---
 
 # Remove Background
 
-Remove image backgrounds using rembg + BiRefNet models → transparent-background PNGs. Optimized for macOS Apple Silicon with CPU multi-threading.
+用 rembg + BiRefNet / isnet-anime 把带底图变成透明 PNG。macOS Apple Silicon 用 **CPU 多线程**，禁止 CoreML。
+
+## 入库红线与选型
+
+详见 [references/model-selection.md](references/model-selection.md)：
+
+- 最终入库禁止 flood-fill / 纯色键当主去底
+- 插画/棋盘物优先 `isnet-anime`；人物/复杂 UI 优先 `birefnet-general`
+- 奶白描边小件注意误抠，可改边缘白底切除或换模型
 
 ## Requirements
 
@@ -17,46 +25,24 @@ Remove image backgrounds using rembg + BiRefNet models → transparent-backgroun
 
 | Model | Size | Speed (M2) | Use Case |
 |-------|------|-----------|----------|
-| `birefnet-general` | 928MB | ~9.5s | **Default** — highest quality |
-| `birefnet-general-lite` | 214MB | ~4.6s | Good quality, faster |
-| `u2net` | 176MB | ~3s | Basic, fastest |
-| `isnet-anime` | 168MB | ~3s | Anime/illustration |
+| `birefnet-general` | 928MB | ~9.5s | 最高质量（人物/复杂边缘） |
+| `birefnet-general-lite` | 214MB | ~4.6s | UI/批量更快 |
+| `isnet-anime` | 168MB | ~3s | 二次元/插画/棋盘物 |
+| `u2net` | 176MB | ~3s | 非常规主流程 |
 
-## Single Image
+## Single / Batch
 
 ```bash
 python3 {SKILL_DIR}/scripts/rembg_single.py <input_image> [-o output.png] [-m model_name]
-```
-
-```bash
-# Default model:
-python3 {SKILL_DIR}/scripts/rembg_single.py photo.jpg
-
-# Specify output and model:
-python3 {SKILL_DIR}/scripts/rembg_single.py photo.jpg -o photo_transparent.png -m birefnet-general-lite
-```
-
-## Batch Processing
-
-```bash
 python3 {SKILL_DIR}/scripts/rembg_batch.py <input_dir> [-o output_dir] [-m model_name]
 ```
 
-```bash
-# Process all images, output to <input_dir>_nobg/:
-python3 {SKILL_DIR}/scripts/rembg_batch.py ./assets/pets/
-
-# Specify output directory:
-python3 {SKILL_DIR}/scripts/rembg_batch.py ./assets/pets/ -o ./assets/pets_transparent/
-```
-
-Session loads once and reuses across all images for efficiency.
+Session loads once and reuses across batch images.
 
 ## Critical Notes
 
-1. **NEVER use CoreMLExecutionProvider** — hangs indefinitely on macOS. Always use `CPUExecutionProvider` only.
-2. **`OMP_NUM_THREADS=8`** — already configured in scripts for multi-core acceleration.
-3. **All print with `flush=True`** — prevents output buffering.
-4. **Load session once** for batch processing — model loading takes seconds.
-5. **Output must be PNG** — RGBA transparency requires PNG.
-6. **Stuck process?** — likely triggered CoreML compilation. Kill with `kill -9` and re-run.
+1. **NEVER use CoreMLExecutionProvider** — hangs on macOS. Always `CPUExecutionProvider`.
+2. **`OMP_NUM_THREADS=8`** already in scripts.
+3. Output must be PNG (RGBA).
+4. After rembg, optional `game-art-pipeline/scripts/crop_trim.py` for alpha trim.
+5. Stuck process? Likely CoreML — `kill -9` and re-run with CPU provider.

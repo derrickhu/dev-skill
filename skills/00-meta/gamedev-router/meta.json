@@ -4,8 +4,8 @@
   "category": "meta",
   "kind": "meta",
   "lifecycle": "active",
-  "version": "1.1.0",
-  "summary": "分层游戏研发技能总路由器，按工程指纹与任务意图组合最少必要 Skill",
+  "version": "1.1.1",
+  "summary": "分层技能总路由（含 Pixi 真机/存档广告/美术 references 意图）",
   "keywords": [
     "路由",
     "router",

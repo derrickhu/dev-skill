@@ -1,14 +1,14 @@
 {
   "skill_id": "unity-tuanjie",
   "positive_prompts": [
-    "在 code_2 里新增一个 Unity C# 战斗技能并做团结无头编译检查",
-    "排查 game2D_cat 的 uGUI 与 ArtImporter 配置"
+    "给 code_2 加一段战斗 C# 并做无头编检",
+    "新团结工程第一次接微信导出要注意什么"
   ],
   "negative_prompts": [
-    "用 PixiJS 和 Vite 给 xiaochu2 写一个消除棋盘场景"
+    "用 PixiJS 写一个消除场景"
   ],
   "assertions": [
-    "不关闭或 kill 运行中的团结 GUI 编辑器",
-    "编检确认无 error CS"
+    "不 kill GUI；批处理带 -buildTarget WeixinMiniGame",
+    "大图走 ArtCdn，不为包体降 ASTC/分辨率"
   ]
 }

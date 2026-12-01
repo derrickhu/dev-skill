@@ -20,4 +20,4 @@ alwaysApply: true
 - 首包图放 `Assets/Resources/Art`：界面、图标、特效、立绘、局外背景。
 - 大图放 `Assets/ArtCdn`：角色逐帧 / 走路 / 飞行帧、战场背景。导出时 `ArtPacks.Build` 按角色打成 AssetBundle 进 `StreamingAssets/art`，运行时 `ArtPack` 按需加载（进战斗前装这一局要用的，换局卸掉不用的）。
 - 新角色帧、新战场背景只往 `ArtCdn` 放；新的局外图、图标往 `Resources/Art` 放。
-- 导出微信后跑 `node tools/upload_cdn.mjs`（先 `--dry-run` 看清单），把 `wechat-minigame/webgl/StreamingAssets` 增量传到 `biehuang/StreamingAssets`。不传的话真机上角色和战场背景出不来。
+- 导出微信后跑 `node tools/upload_cdn.mjs`（先 `--dry-run` 看清单）。它同时传两处：首包 `{md5}.webgl.data.unityweb.bin.txt` 到 `biehuang/` 根目录，图包 `StreamingAssets` 到 `biehuang/StreamingAssets`。首包没传时开发者工具 404，游戏起不来；图包没传时角色和战场背景出不来。

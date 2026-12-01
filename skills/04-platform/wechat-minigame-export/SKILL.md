@@ -41,7 +41,19 @@ rm -f /tmp/c2_shots/Library/*-lock /tmp/c2_shots/Temp/UnityLockfile
 rsync -a --delete /tmp/c2_shots/wechat-minigame/ /Users/huyi/dk_proj/code_2/wechat-minigame/
 ```
 
-图包打在影子工程的 `Assets/StreamingAssets/art`。用户要真机资源时，从影子工程的 `wechat-minigame/webgl/StreamingAssets` 跑 `node tools/upload_cdn.mjs`（先 `--dry-run`）。用户没说上传就不要传。
+5. 导出后必须上传 CDN，否则开发者工具预览必挂。在 `code_2` 目录先看清单再传：
+
+```bash
+node tools/upload_cdn.mjs --dry-run
+node tools/upload_cdn.mjs
+```
+
+同一条命令传两类文件：
+
+- 首包 `wechat-minigame/webgl/{md5}.webgl.data.unityweb.bin.txt` → `biehuang/{md5}.webgl.data.unityweb.bin.txt`。`game.js` 的 `DATA_CDN` 拼的就是这个文件名。每次导出 md5 都会变，旧文件留在 CDN 上也没用。
+- 图包与曲子 `wechat-minigame/webgl/StreamingAssets` → `biehuang/StreamingAssets`。
+
+开发者工具出现 `下载资源包失败 statusCode=404`、`loadType=cdn`、`start game fail`、`wasm-preloadAssets`，就是新的首包 data 文件没传上去，游戏连启动都进不去。这和「角色、战场背景出不来」不是同一件事，后者才是 StreamingAssets 图包没传。
 
 ## 不要做的事
 

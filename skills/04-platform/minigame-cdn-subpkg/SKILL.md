@@ -22,14 +22,16 @@ description: >-
 
 - 微信贴图统一 ASTC 4x4、原尺寸、质量 100（`Assets/Editor/ArtImporter.cs`）。
 - 首包图放 `Assets/Resources/Art`；角色帧与战场背景放 `Assets/ArtCdn`，导出时 `ArtPacks.Build` 按角色打 AssetBundle 进 `StreamingAssets/art`，运行时 `ArtPack` 进战斗前装本局所需、换局卸不用。
-- 导出后上传 CDN（**先 `--dry-run` 核对清单，用户未要求上传前不要直接传线上**）：
+- 每次微信导出后都要上传 CDN。先 `--dry-run` 核对清单，再正式传。导出本身不会把文件放到云存储。
 
 ```bash
 node tools/upload_cdn.mjs --dry-run
 node tools/upload_cdn.mjs
 ```
 
-- 汇报导出结果时必须写明：当前包体大小、是否走 CDN、发布前需上传 CDN 的目录。
+- 首包 `{md5}.webgl.data.unityweb.bin.txt` 传到 `biehuang/` 根目录，和 `game.js` 的 `DATA_CDN` 对齐。md5 每次导出都变。云上没有这个新文件时，预览日志是 `下载资源包失败 statusCode=404`、`start game fail`、`wasm-preloadAssets`，游戏起不来。
+- `StreamingAssets` 传到 `biehuang/StreamingAssets`。没传时游戏能进，但角色帧和战场背景缺失。
+- 汇报导出结果时必须写明：当前包体大小、是否走 CDN、这次新上传的首包文件名。
 
 ## 3. PixiJS / TS 工程做法（以 `xiaochu2`、`game2D_huahua` 为基准）
 

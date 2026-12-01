@@ -1,0 +1,14 @@
+{
+  "skill_id": "remove-background",
+  "positive_prompts": [
+    "把这批立绘批量抠图去掉背景输出透明底 PNG",
+    "用 birefnet-general-lite 给白底图标重新去背景"
+  ],
+  "negative_prompts": [
+    "给战斗技能生成打击音效 mp3"
+  ],
+  "assertions": [
+    "仅使用 CPUExecutionProvider，禁用 CoreML",
+    "输出 RGBA PNG 格式"
+  ]
+}

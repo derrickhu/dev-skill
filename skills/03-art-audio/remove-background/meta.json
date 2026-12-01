@@ -1,0 +1,37 @@
+{
+  "id": "remove-background",
+  "layer": "03-art-audio",
+  "category": "art-audio",
+  "kind": "capability_uplift",
+  "lifecycle": "active",
+  "version": "1.0.0",
+  "summary": "基于 rembg + BiRefNet / isnet-anime 的单张与批量透明底 PNG 抠图（禁用 CoreML）",
+  "keywords": [
+    "抠图",
+    "去背景",
+    "透明底",
+    "rembg",
+    "birefnet",
+    "isnet-anime",
+    "matting"
+  ],
+  "engines": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "cursor_sync": true,
+  "relations": {
+    "related": [
+      "game-art-pipeline",
+      "game-anim-pipeline"
+    ]
+  },
+  "grounding": {
+    "truth_sources": [],
+    "rules": []
+  },
+  "last_audited": "2026-12-01",
+  "owner": "dk-studio"
+}

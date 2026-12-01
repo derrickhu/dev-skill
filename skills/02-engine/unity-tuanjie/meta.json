@@ -1,0 +1,50 @@
+{
+  "id": "unity-tuanjie",
+  "layer": "02-engine",
+  "category": "engine",
+  "kind": "studio_workflow",
+  "lifecycle": "active",
+  "version": "1.0.0",
+  "summary": "团结/Unity 2022.3 LTS C#、uGUI、ArtCdn AssetBundle 与无头编检规范",
+  "keywords": [
+    "unity",
+    "团结",
+    "tuanjie",
+    "c#",
+    "ugui",
+    "artcdn",
+    "artimporter",
+    "monobehaviour",
+    "code_2",
+    "code_3",
+    "game2d_cat"
+  ],
+  "engines": [
+    "unity-tuanjie"
+  ],
+  "platforms": [
+    "wechat",
+    "douyin"
+  ],
+  "cursor_sync": true,
+  "relations": {
+    "related": [
+      "wechat-minigame-export",
+      "minigame-cdn-subpkg"
+    ],
+    "verify_with": [
+      "game-qa-verification"
+    ]
+  },
+  "grounding": {
+    "truth_sources": [
+      "/Users/huyi/dk_proj/code_2/Assets/Editor/ArtImporter.cs"
+    ],
+    "rules": [
+      "build-after-change.mdc",
+      "art-quality-over-package-size.mdc"
+    ]
+  },
+  "last_audited": "2026-12-01",
+  "owner": "dk-studio"
+}

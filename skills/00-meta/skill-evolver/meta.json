@@ -1,0 +1,44 @@
+{
+  "id": "skill-evolver",
+  "layer": "00-meta",
+  "category": "meta",
+  "kind": "meta",
+  "lifecycle": "active",
+  "version": "1.0.0",
+  "summary": "Skill 体系自迭代演化：踩坑回流、漂移审计、触发评测与生命周期晋升/退休",
+  "keywords": [
+    "自迭代",
+    "演化",
+    "skill体检",
+    "漂移检测",
+    "skill评测",
+    "eval",
+    "backlog",
+    "归档skill",
+    "skill-evolver"
+  ],
+  "engines": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "cursor_sync": true,
+  "relations": {
+    "depends_on": [
+      "skill-author"
+    ],
+    "related": [
+      "gamedev-router"
+    ]
+  },
+  "grounding": {
+    "truth_sources": [
+      "scripts/skillctl.py",
+      "evolution/backlog.json"
+    ],
+    "rules": []
+  },
+  "last_audited": "2026-12-01",
+  "owner": "dk-studio"
+}

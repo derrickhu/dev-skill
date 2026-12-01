@@ -1,0 +1,49 @@
+{
+  "id": "minigame-multiplatform-build",
+  "layer": "04-platform",
+  "category": "platform",
+  "kind": "studio_workflow",
+  "lifecycle": "active",
+  "version": "1.0.0",
+  "summary": "微信/抖音/TapTap/快手/华为多平台隔离配置、编译常量分流与版本水印打包",
+  "keywords": [
+    "多平台构建",
+    "多端打包",
+    "抖音包",
+    "taptap打包",
+    "pack-taptap",
+    "vite_platform",
+    "build:taptap",
+    "build:douyin"
+  ],
+  "engines": [
+    "pixijs-ts"
+  ],
+  "platforms": [
+    "wechat",
+    "douyin",
+    "taptap",
+    "kuaishou",
+    "huawei"
+  ],
+  "cursor_sync": true,
+  "relations": {
+    "depends_on": [
+      "pixijs-ts-minigame"
+    ],
+    "related": [
+      "taptap-minigame-adapt",
+      "minigame-cdn-subpkg"
+    ]
+  },
+  "grounding": {
+    "truth_sources": [
+      "/Users/huyi/dk_proj/xiaochu2/docs/04-多平台构建.md"
+    ],
+    "rules": [
+      "build-after-change.mdc"
+    ]
+  },
+  "last_audited": "2026-12-01",
+  "owner": "dk-studio"
+}

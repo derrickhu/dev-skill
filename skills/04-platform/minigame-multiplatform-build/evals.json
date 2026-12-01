@@ -1,0 +1,14 @@
+{
+  "skill_id": "minigame-multiplatform-build",
+  "positive_prompts": [
+    "给 xiaochu2 打一个带版本水印的 TapTap zip 和抖音小游戏包",
+    "新项目要同时支持微信、抖音、TapTap 多端隔离构建怎么配置"
+  ],
+  "negative_prompts": [
+    "用团结引擎导出 code_2 的微信包"
+  ],
+  "assertions": [
+    "使用 VITE_PLATFORM 编译期隔离与独立 build/<平台> 目录",
+    "构建产物与 zip 不入 Git 仓"
+  ]
+}

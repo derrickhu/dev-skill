@@ -1,0 +1,44 @@
+{
+  "id": "game-balance-economy",
+  "layer": "01-design",
+  "category": "design",
+  "kind": "capability_uplift",
+  "lifecycle": "active",
+  "version": "1.0.0",
+  "summary": "战斗伤害公式、波次难度曲线、局外养成资源循环与自动化数值仿真调优",
+  "keywords": [
+    "数值平衡",
+    "经济循环",
+    "局外养成",
+    "伤害公式",
+    "波次难度",
+    "抽卡概率",
+    "数值仿真",
+    "balance"
+  ],
+  "engines": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "cursor_sync": true,
+  "relations": {
+    "verify_with": [
+      "game-qa-verification"
+    ],
+    "related": [
+      "game-design-doc"
+    ]
+  },
+  "grounding": {
+    "truth_sources": [
+      "/Users/huyi/dk_proj/code_2/docs/15-局外养成资源循环与中轻度难度调优方案.md"
+    ],
+    "rules": [
+      "build-after-change.mdc"
+    ]
+  },
+  "last_audited": "2026-12-01",
+  "owner": "dk-studio"
+}

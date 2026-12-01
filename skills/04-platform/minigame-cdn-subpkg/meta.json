@@ -1,0 +1,44 @@
+{
+  "id": "minigame-cdn-subpkg",
+  "layer": "04-platform",
+  "category": "platform",
+  "kind": "studio_workflow",
+  "lifecycle": "active",
+  "version": "1.0.0",
+  "summary": "小游戏首包/分包切分、Unity ArtCdn 按需图包与增量 CDN 上传治理",
+  "keywords": [
+    "cdn",
+    "分包",
+    "首包",
+    "包体超限",
+    "upload_cdn",
+    "cdn_scan",
+    "subpackages",
+    "streamingassets"
+  ],
+  "engines": [
+    "any"
+  ],
+  "platforms": [
+    "wechat",
+    "douyin",
+    "taptap"
+  ],
+  "cursor_sync": true,
+  "relations": {
+    "related": [
+      "wechat-minigame-export",
+      "minigame-multiplatform-build"
+    ]
+  },
+  "grounding": {
+    "truth_sources": [
+      "/Users/huyi/dk_proj/code_2/tools/upload_cdn.mjs"
+    ],
+    "rules": [
+      "art-quality-over-package-size.mdc"
+    ]
+  },
+  "last_audited": "2026-12-01",
+  "owner": "dk-studio"
+}

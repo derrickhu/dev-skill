@@ -1,0 +1,39 @@
+{
+  "id": "gamedev-router",
+  "layer": "00-meta",
+  "category": "meta",
+  "kind": "meta",
+  "lifecycle": "active",
+  "version": "1.0.0",
+  "summary": "分层游戏研发技能总路由器，按工程指纹与任务意图组合最少必要 Skill",
+  "keywords": [
+    "路由",
+    "router",
+    "选择skill",
+    "用哪个skill",
+    "技能体系",
+    "dev-skill",
+    "分层"
+  ],
+  "engines": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "cursor_sync": true,
+  "relations": {
+    "related": [
+      "skill-author",
+      "skill-evolver"
+    ]
+  },
+  "grounding": {
+    "truth_sources": [
+      "registry.json"
+    ],
+    "rules": []
+  },
+  "last_audited": "2026-12-01",
+  "owner": "dk-studio"
+}

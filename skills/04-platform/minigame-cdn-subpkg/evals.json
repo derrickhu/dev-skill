@@ -1,0 +1,14 @@
+{
+  "skill_id": "minigame-cdn-subpkg",
+  "positive_prompts": [
+    "首包超 30MB 了，帮我切分 ArtCdn 图包并 dry-run 看 upload_cdn 清单",
+    "整理 xiaochu2 的分包和 CDN 资产清单，不要降贴图质量"
+  ],
+  "negative_prompts": [
+    "把角色图片抠成透明底 PNG"
+  ],
+  "assertions": [
+    "不降分辨率、不降 ASTC 4x4 质量、不删帧",
+    "上传 CDN 前先跑 --dry-run，未经确认不传线上"
+  ]
+}

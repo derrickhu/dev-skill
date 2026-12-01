@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-01",
+  "items": [
+    {
+      "id": "EV-001",
+      "priority": "P1",
+      "status": "open",
+      "target_layer": "03-art-audio",
+      "title": "沉淀 code_2 批量 UI/特效程序化生成脚本（tools/build_*_ui.py, build_*_fx.py）为可复用 Skill",
+      "trigger_reason": "code_2/tools 下已有 20+ 个 Python UI 与特效脚本，后续项目可复用同一套美术程序化管线",
+      "proposed_skill": "game-ui-vfx-codegen"
+    },
+    {
+      "id": "EV-002",
+      "priority": "P1",
+      "status": "open",
+      "target_layer": "04-platform",
+      "title": "沉淀抖音/快手/华为小游戏特有适配与广告/登录接入经验",
+      "trigger_reason": "xiaochu2 与 game2D_huahua 已覆盖 5 端构建，后续可将各端差异从项目脚本抽入平台层 references",
+      "proposed_skill": "minigame-multiplatform-build"
+    },
+    {
+      "id": "EV-003",
+      "priority": "P2",
+      "status": "open",
+      "target_layer": "02-engine",
+      "title": "接入 Unity MCP（McpAutoConnect）自动化场景检查与截图验收流程",
+      "trigger_reason": "game2D_cat 已出现 McpAutoConnect.cs，可将 Unity MCP 交互规范沉淀入 unity-tuanjie",
+      "proposed_skill": "unity-tuanjie"
+    },
+    {
+      "id": "EV-004",
+      "priority": "P2",
+      "status": "open",
+      "target_layer": "04-platform",
+      "title": "wechat-minigame-export 泛化支持 code_3 与其它团结工程",
+      "trigger_reason": "当前影子工程路径硬编码为 code_2，可参数化支持任意团结工程",
+      "proposed_skill": "wechat-minigame-export"
+    },
+    {
+      "id": "EV-005",
+      "priority": "P2",
+      "status": "open",
+      "target_layer": "05-qa-ops",
+      "title": "将 game-analysis 数据看板与留存/关卡漏斗分析沉淀为运营分析 Skill",
+      "trigger_reason": "上线后结合真实玩家数据驱动关卡难度与数值迭代",
+      "proposed_skill": "game-liveops-analytics"
+    }
+  ]
+}

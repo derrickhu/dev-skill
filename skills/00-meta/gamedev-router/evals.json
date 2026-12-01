@@ -1,0 +1,14 @@
+{
+  "skill_id": "gamedev-router",
+  "positive_prompts": [
+    "我要在 dev-skill 里看用哪个 skill 路由合适",
+    "帮我根据工程自动路由对应的游戏研发 skill"
+  ],
+  "negative_prompts": [
+    "帮我给按钮生成一个点击音效"
+  ],
+  "assertions": [
+    "按工程指纹仅选一个引擎 Skill",
+    "按需叠加领域与平台 Skill，不堆砌无关技能"
+  ]
+}

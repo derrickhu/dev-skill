@@ -1,0 +1,44 @@
+{
+  "id": "game-art-pipeline",
+  "layer": "03-art-audio",
+  "category": "art-audio",
+  "kind": "studio_workflow",
+  "lifecycle": "active",
+  "version": "1.1.0",
+  "summary": "端到端游戏美术资产管线：Prompt 设计 → Vertex 生图 → 宫格切图 → 抠图 → 裁边交付",
+  "keywords": [
+    "美术管线",
+    "宫格",
+    "切图",
+    "split_grid",
+    "crop_trim",
+    "道具图标",
+    "ui资产",
+    "批量出图",
+    "game_assets"
+  ],
+  "engines": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "cursor_sync": true,
+  "relations": {
+    "depends_on": [
+      "vertex-media",
+      "remove-background"
+    ]
+  },
+  "grounding": {
+    "truth_sources": [
+      "/Users/huyi/dk_proj/game_assets"
+    ],
+    "rules": [
+      "vertex-image-proxy.mdc",
+      "art-quality-over-package-size.mdc"
+    ]
+  },
+  "last_audited": "2026-12-01",
+  "owner": "dk-studio"
+}

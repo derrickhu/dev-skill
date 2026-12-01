@@ -1,0 +1,14 @@
+{
+  "skill_id": "wechat-minigame-export",
+  "positive_prompts": [
+    "编辑器正开着 code_2，帮我直接导出微信小游戏包",
+    "跑一下 WxMiniGame.Export 打微信包别关团结编辑器"
+  ],
+  "negative_prompts": [
+    "把 xiaochu2 打包成 TapTap zip"
+  ],
+  "assertions": [
+    "绝不 kill 运行中的 GUI 编辑器",
+    "经 /tmp/c2_shots 影子工程导出并确认 转换结果：SUCCEED"
+  ]
+}

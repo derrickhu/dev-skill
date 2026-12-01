@@ -1,0 +1,50 @@
+{
+  "id": "pixijs-ts-minigame",
+  "layer": "02-engine",
+  "category": "engine",
+  "kind": "studio_workflow",
+  "lifecycle": "active",
+  "version": "1.0.0",
+  "summary": "PixiJS + TypeScript + Vite 多端小游戏架构、职责解耦与 Vitest 验证规范",
+  "keywords": [
+    "pixi",
+    "pixijs",
+    "typescript",
+    "vite",
+    "vitest",
+    "xiaochu2",
+    "huahua",
+    "职责解耦",
+    "typecheck"
+  ],
+  "engines": [
+    "pixijs-ts"
+  ],
+  "platforms": [
+    "wechat",
+    "douyin",
+    "taptap",
+    "kuaishou",
+    "huawei"
+  ],
+  "cursor_sync": true,
+  "relations": {
+    "related": [
+      "taptap-minigame-adapt",
+      "minigame-multiplatform-build"
+    ],
+    "verify_with": [
+      "game-qa-verification"
+    ]
+  },
+  "grounding": {
+    "truth_sources": [
+      "/Users/huyi/dk_proj/xiaochu2/.cursor/rules/code-size-and-decoupling.mdc"
+    ],
+    "rules": [
+      "build-after-change.mdc"
+    ]
+  },
+  "last_audited": "2026-12-01",
+  "owner": "dk-studio"
+}

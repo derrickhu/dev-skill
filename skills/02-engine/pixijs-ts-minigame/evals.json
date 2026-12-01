@@ -1,0 +1,14 @@
+{
+  "skill_id": "pixijs-ts-minigame",
+  "positive_prompts": [
+    "重构 xiaochu2 里的 PixiJS BattleScene，按职责拆模块并跑 vitest",
+    "给 game2D_huahua 修一个 TypeScript 类型错误并 Vite build"
+  ],
+  "negative_prompts": [
+    "把 code_2 同步到影子目录用团结引擎导出微信"
+  ],
+  "assertions": [
+    "按语义职责拆分，禁用 @ts-nocheck/any",
+    "改动后运行 npm run build 与必要的 typecheck/test"
+  ]
+}

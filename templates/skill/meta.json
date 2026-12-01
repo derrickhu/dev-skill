@@ -1,0 +1,24 @@
+{
+  "id": "{{SKILL_ID}}",
+  "layer": "{{LAYER}}",
+  "category": "{{CATEGORY}}",
+  "kind": "studio_workflow",
+  "lifecycle": "draft",
+  "version": "0.1.0",
+  "summary": "{{SUMMARY}}",
+  "keywords": ["{{SKILL_ID}}", "keyword2"],
+  "engines": ["any"],
+  "platforms": ["any"],
+  "cursor_sync": false,
+  "relations": {
+    "depends_on": [],
+    "related": [],
+    "verify_with": []
+  },
+  "grounding": {
+    "truth_sources": [],
+    "rules": []
+  },
+  "last_audited": "{{DATE}}",
+  "owner": "dk-studio"
+}

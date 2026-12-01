@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DK GameDev Skill Evals",
+  "type": "object",
+  "required": ["skill_id", "positive_prompts", "negative_prompts", "assertions"],
+  "properties": {
+    "skill_id": { "type": "string" },
+    "positive_prompts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 2
+    },
+    "negative_prompts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "assertions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "last_eval": {
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "routing_pass_rate": { "type": "number" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "game-perf-memory",
+  "layer": "05-qa-ops",
+  "category": "qa-ops",
+  "kind": "capability_uplift",
+  "lifecycle": "active",
+  "version": "1.0.0",
+  "summary": "小游戏启动耗时、掉帧、DrawCall 合批、图集、ASTC 显存与 GC 尖刺排查优化",
+  "keywords": [
+    "性能优化",
+    "内存优化",
+    "掉帧",
+    "卡顿",
+    "drawcall",
+    "gc尖刺",
+    "合批",
+    "首屏耗时",
+    "显存"
+  ],
+  "engines": [
+    "any"
+  ],
+  "platforms": [
+    "any"
+  ],
+  "cursor_sync": true,
+  "relations": {
+    "verify_with": [
+      "game-qa-verification"
+    ],
+    "related": [
+      "minigame-cdn-subpkg"
+    ]
+  },
+  "grounding": {
+    "truth_sources": [],
+    "rules": [
+      "art-quality-over-package-size.mdc"
+    ]
+  },
+  "last_audited": "2026-12-01",
+  "owner": "dk-studio"
+}

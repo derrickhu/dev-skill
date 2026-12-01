@@ -4,7 +4,7 @@
   "category": "meta",
   "kind": "meta",
   "lifecycle": "active",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "分层游戏研发技能总路由器，按工程指纹与任务意图组合最少必要 Skill",
   "keywords": [
     "路由",
@@ -24,6 +24,7 @@
   "cursor_sync": true,
   "relations": {
     "related": [
+      "plan-and-review",
       "skill-author",
       "skill-evolver"
     ]

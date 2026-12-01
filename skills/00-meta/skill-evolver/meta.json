@@ -4,7 +4,7 @@
   "category": "meta",
   "kind": "meta",
   "lifecycle": "active",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "Skill 体系自迭代演化：踩坑回流、漂移审计、触发评测与生命周期晋升/退休",
   "keywords": [
     "自迭代",
@@ -29,7 +29,8 @@
       "skill-author"
     ],
     "related": [
-      "gamedev-router"
+      "gamedev-router",
+      "systematic-debugging"
     ]
   },
   "grounding": {

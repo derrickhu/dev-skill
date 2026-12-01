@@ -1,0 +1,41 @@
+{
+  "id": "minigame-save-liveops",
+  "layer": "04-platform",
+  "category": "platform",
+  "kind": "studio_workflow",
+  "lifecycle": "active",
+  "version": "1.0.0",
+  "summary": "小游戏版本化本地存档迁移、CloudBase 云函数/云存档、激励视频互斥与排行榜防刷",
+  "keywords": [
+    "存档",
+    "云存档",
+    "存档迁移",
+    "schemaversion",
+    "激励视频",
+    "广告防重入",
+    "cloudbase",
+    "排行榜",
+    "cloudfunctions"
+  ],
+  "engines": [
+    "any"
+  ],
+  "platforms": [
+    "wechat",
+    "douyin",
+    "taptap"
+  ],
+  "cursor_sync": true,
+  "relations": {
+    "related": [
+      "minigame-multiplatform-build",
+      "minigame-release-compliance"
+    ]
+  },
+  "grounding": {
+    "truth_sources": [],
+    "rules": []
+  },
+  "last_audited": "2026-12-01",
+  "owner": "dk-studio"
+}

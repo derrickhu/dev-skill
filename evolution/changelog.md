@@ -1,12 +1,26 @@
 # Skill 研发体系演进日志
 
+## 2026-12-01 — v1.1.0 融合业界顶级研发 Skill（superpowers / Unity 官方 / awesome-gamedev / skill-creator）
+
+- **补齐工程纪律层**（融合 `obra/superpowers`）：
+  - 新增 `00-meta/plan-and-review`：复杂需求轻量拆解计划 + 两阶段自审（Spec Compliance → Code Quality）。
+  - 新增 `05-qa-ops/systematic-debugging`：四阶段根因排错法，禁止盲改碰运气。
+  - 强化 `05-qa-ops/game-qa-verification`：引入「未见本轮新鲜命令输出严禁宣称通过」铁律。
+- **补齐原型与品质底线**（融合 Unity 官方 `craft-game-floors` + `prototype-fast`）：
+  - 新增 `01-design/game-prototype-floors`：单问题白盒原型 + F1–F6 品质底线与运行包 Done Gate。
+- **补齐小游戏高频通用系统与主力品类模板**：
+  - 新增 `02-engine/minigame-ui-ux`（竖屏安全区、微信/抖音胶囊避让、uGUI/Pixi 双端 UI 规范）。
+  - 新增 `04-platform/minigame-save-liveops`（版本化存档迁移、CloudBase、激励视频互斥与防刷）。
+  - 在 `01-design/game-design-doc/references/` 下沉两份品类避坑模板（塔防肉鸽、消除/二合），控制顶层 Skill 噪音。
+- **升级自迭代引擎与 Context Budget 控制**（`scripts/skillctl.py`）：
+  - `sync` 新增 `--profile full|core|unity|pixi`，支持按当前主力引擎/场景精准挂载，自动卸载非当前 profile 的旧软链。
+  - `lint` 增加 Context Budget 哨兵（顶层活跃同步 Skill > 28 时告警提醒下沉 `references/` 或切 Profile）。
+  - 新增 `eval-plan <skill-id>`：一键生成 With-Skill vs Baseline A/B 盲测评测卡与 assertions 打分表。
+  - 新增 `capture`：一键将实战踩坑沉淀写入 `evolution/backlog.json`。
+
 ## 2026-12-01 — v1.0.0 体系建库与全量纳管
 
-- 完成业界前沿游戏研发 Skill 调研（Agent Skills Open Standard、`awesome-gamedev-agent-skills` Router+正交分层、`Unity-Technologies/skills` 29-Skill 工程实践、Anthropic `skill-creator` Eval/Benchmark、`skill-graph` 元数据与漂移审计闭环）。
 - 建立 7 层分目录体系（`00-meta` → `06-release` + `99-archive`）与 `rules/` 红线层。
 - 纳管本机全部 8 个现有 Skill 与 4 条全局 Rules，其中 `gemini-image-gen` 归档至 `99-archive`。
-- 修复历史漂移：
-  - `game-art-pipeline`：清理底部残留的「默认内置 GenerateImage」矛盾，全文统一 Vertex AI 优先。
-  - `game-sfx-gen`：`gen_sfx.py` 增强 `~/.config/dk-skills/game-sfx-gen/api_key.local` 隔离读取，避免秘钥进入 Git 仓。
-- 新增 15 个覆盖全研发链路的 Skill（路由器、造 Skill、自迭代演化、竞品视频调研、立项策划、数值经济、团结/Unity、PixiJS/TS、手感打击感、TapTap 适配、CDN 分包、多端构建、QA 验收、性能内存、提审合规与软著）。
+- 修复 `game-art-pipeline` 生图优先级漂移与 `game-sfx-gen` 秘钥隔离读取。
 - 落地确定性治理 CLI `scripts/skillctl.py`（`lint` / `build-registry` / `route` / `test-routing` / `new` / `sync` / `doctor`）。

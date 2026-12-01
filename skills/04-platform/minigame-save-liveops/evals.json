@@ -1,0 +1,14 @@
+{
+  "skill_id": "minigame-save-liveops",
+  "positive_prompts": [
+    "设计一套带 schemaVersion 的本地与 CloudBase 云存档迁移方案防止更新丢档",
+    "给激励视频广告加上防重入互斥锁和 isEnded 奖励校验"
+  ],
+  "negative_prompts": [
+    "排查战斗同屏敌人多时 DrawCall 过高掉帧"
+  ],
+  "assertions": [
+    "只存事实状态并带 schemaVersion 与渠道前缀，空档绝不覆盖非空云档",
+    "激励广告加互斥锁并严格校验 isEnded === true 发奖"
+  ]
+}

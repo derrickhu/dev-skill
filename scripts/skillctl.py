@@ -280,6 +280,24 @@ def run_lint() -> tuple[list[str], list[str], list[dict[str, Any]]]:
         if rep and rep not in all_ids:
             errors.append(f"[{rel}] relations.replaced_by 引用了不存在的 skill: {rep}")
 
+        # 校验 SKILL.md 内部引用的 references/*.md 是否存在
+        if s["skill_md"].exists():
+            md_text = s["skill_md"].read_text(encoding="utf-8")
+            for ref_match in re.findall(r"\b(references/[A-Za-z0-9._-]+\.md)\b", md_text):
+                if not (s["path"] / ref_match).exists():
+                    errors.append(f"[{rel}] SKILL.md 引用了不存在的参考文档: {ref_match}")
+
+    # Context Budget 哨兵：提醒控制同步到 Cursor 的顶层 Skill 总数
+    synced_count = sum(
+        1 for s in skills
+        if (s["meta"] or {}).get("lifecycle") == "active" and (s["meta"] or {}).get("cursor_sync")
+    )
+    if synced_count > 28:
+        warnings.append(
+            f"[context-budget] 当前同步 Cursor 的活跃 Skill 已达 {synced_count} 个（建议上限 28），"
+            "请考虑把细分内容下沉为 references/ 或使用 `skillctl.py sync --profile unity|pixi|core`"
+        )
+
     return errors, warnings, skills
 
 
@@ -521,6 +539,26 @@ def cmd_new(args: argparse.Namespace) -> int:
     return 0
 
 
+CORE_PROFILE_LAYERS = {"00-meta", "01-design", "05-qa-ops", "06-release"}
+CORE_PROFILE_EXTRA_IDS = {"gameplay-feel-juice", "minigame-ui-ux", "vertex-media"}
+
+
+def skill_matches_profile(skill: dict[str, Any], profile: str) -> bool:
+    meta = skill["meta"] or {}
+    if meta.get("lifecycle") != "active" or not meta.get("cursor_sync"):
+        return False
+    if profile == "full":
+        return True
+    engines = set(meta.get("engines") or ["any"])
+    if profile == "unity":
+        return "any" in engines or "unity-tuanjie" in engines
+    if profile == "pixi":
+        return "any" in engines or "pixijs-ts" in engines
+    if profile == "core":
+        return meta.get("layer") in CORE_PROFILE_LAYERS or meta.get("id") in CORE_PROFILE_EXTRA_IDS
+    return True
+
+
 def cmd_sync(args: argparse.Namespace) -> int:
     cursor_dir = Path(args.cursor_dir).expanduser().resolve()
     cursor_skills = cursor_dir / "skills"
@@ -528,12 +566,14 @@ def cmd_sync(args: argparse.Namespace) -> int:
     secret_store = Path.home() / ".config" / "dk-skills"
     backup_dir = cursor_dir / f".backup-before-dev-skill-{datetime.now().strftime('%Y%m%d-%H%M%S')}"
     apply = args.apply
+    profile = args.profile
 
     skills = discover_skills()
-    active_sync = [s for s in skills if (s["meta"] or {}).get("lifecycle") == "active" and (s["meta"] or {}).get("cursor_sync")]
-    archived = [s for s in skills if (s["meta"] or {}).get("lifecycle") == "deprecated"]
+    active_sync = [s for s in skills if skill_matches_profile(s, profile)]
+    active_ids = {s["dir_name"] for s in active_sync}
+    deselected = [s for s in skills if s["dir_name"] not in active_ids]
 
-    print(f"模式: {'APPLY（实际写入）' if apply else 'DRY-RUN（仅预览）'}")
+    print(f"模式: {'APPLY（实际写入）' if apply else 'DRY-RUN（仅预览）'} | Profile: {profile}")
     print(f"目标 Cursor 目录: {cursor_dir}")
     print(f"待同步活跃 Skill: {len(active_sync)} 个")
 
@@ -577,14 +617,16 @@ def cmd_sync(args: argparse.Namespace) -> int:
             if apply:
                 dst.symlink_to(src)
 
-    for s in archived:
+    for s in deselected:
         sid = s["dir_name"]
+        meta = s["meta"] or {}
         dst = cursor_skills / sid
         if dst.is_symlink() and str(dst.resolve()).startswith(str(ROOT)):
-            print(f"  [UNLINK ARCHIVED] 移除已归档软链: {sid}")
+            reason = "已归档" if meta.get("lifecycle") == "deprecated" else f"不在 profile={profile} 中"
+            print(f"  [UNLINK] 移除软链 {sid} ({reason})")
             if apply:
                 dst.unlink()
-        elif dst.exists():
+        elif meta.get("lifecycle") == "deprecated" and dst.exists():
             print(f"  [INFO ARCHIVED] {sid} 已归档，本机仍保留旧目录 {dst}（未自动删除）")
 
     if args.include_rules and RULES_DIR.exists():
@@ -655,6 +697,104 @@ def cmd_doctor(_args: argparse.Namespace) -> int:
     return 0 if not errors and not routing_failures else 1
 
 
+def cmd_eval_plan(args: argparse.Namespace) -> int:
+    skills = discover_skills()
+    target = next((s for s in skills if s["dir_name"] == args.skill_id), None)
+    if not target:
+        print(f"错误：未找到 skill `{args.skill_id}`", file=sys.stderr)
+        return 1
+    meta = target["meta"] or {}
+    ev = target["evals"] or {}
+    pos = ev.get("positive_prompts") or []
+    neg = ev.get("negative_prompts") or []
+    asserts = ev.get("assertions") or []
+
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = REPORTS_DIR / f"eval-{args.skill_id}-{date.today().isoformat()}.md"
+    lines = [
+        f"# With-Skill vs Baseline A/B 盲测评测卡：`{args.skill_id}`",
+        "",
+        f"- 日期：{date.today().isoformat()}",
+        f"- 层级：`{meta.get('layer', target['layer_dir'])}` | 类型：`{meta.get('kind', '-')}` | 版本：`{meta.get('version', '-')}`",
+        f"- 路径：`{target['rel_path']}`",
+        "",
+        "## 1. 评测方法（双分支盲测）",
+        "",
+        "1. 对下方每个 Positive Prompt，分别起两个无历史上下文的干净子任务：",
+        f"   - **Branch A（With-Skill）**：先阅读 `{target['rel_path']}/SKILL.md` 再执行。",
+        "   - **Branch B（Baseline）**：不加载该 Skill，仅凭模型默认能力执行。",
+        "2. 将两个分支产出匿名编号为输出 #1 / #2，按下方 Assertions 逐条打分（PASS=1 / FAIL=0）。",
+        "3. 记录耗时与工具调用轮数，最后汇总决定保留、重写还是退场。",
+        "",
+        "## 2. 测试 Prompts",
+        "",
+        "### 正例（应明显受益于本 Skill）",
+    ]
+    for i, p in enumerate(pos, 1):
+        lines.append(f"{i}. `{p}`")
+    lines.extend(["", "### 负例（不应被误触发）"])
+    for i, p in enumerate(neg, 1):
+        lines.append(f"{i}. `{p}`")
+    lines.extend(["", "## 3. 客观断言（Assertions）", ""])
+    for i, a in enumerate(asserts, 1):
+        lines.append(f"- [ ] **A{i}**：{a}")
+    lines.extend([
+        "",
+        "## 4. A/B 对比评分表",
+        "",
+        "| 维度 | Branch A (With-Skill) | Branch B (Baseline) | 差值 (A - B) |",
+        "|---|---:|---:|---:|",
+        f"| Assertions 通过率（共 {len(asserts)} 条） | / {len(asserts)} | / {len(asserts)} | |",
+        "| 工具调用次数 / 轮数 | | | |",
+        "| 完成耗时（秒） | | | |",
+        "| 是否出现返工或编造事实 | | | |",
+        "",
+        "## 5. 结论（Keep / Rewrite / Retire）",
+        "",
+        "- [ ] **Keep**：With-Skill 通过率明显高于 Baseline（或流程合规性不可替代）",
+        "- [ ] **Rewrite**：差异不明显，需删除常识废话、补强反模式与可执行脚本",
+        "- [ ] **Retire**：仅 `capability_uplift` 且 Baseline 已达 100%，归档至 `99-archive/`",
+        "",
+    ])
+    out_path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"已生成 A/B 评测卡: {out_path.relative_to(ROOT)}")
+    print(f"包含 {len(pos)} 条正例、{len(neg)} 条负例、{len(asserts)} 条断言。")
+    return 0
+
+
+def cmd_capture(args: argparse.Namespace) -> int:
+    if args.layer not in VALID_LAYERS or args.layer == "99-archive":
+        print(f"错误：非法层级 `{args.layer}`", file=sys.stderr)
+        return 1
+    if BACKLOG_PATH.exists():
+        data = json.loads(BACKLOG_PATH.read_text(encoding="utf-8"))
+    else:
+        data = {"updated_at": date.today().isoformat(), "items": []}
+    items = data.setdefault("items", [])
+    max_num = 0
+    for it in items:
+        m = re.match(r"^EV-(\d+)$", str(it.get("id", "")))
+        if m:
+            max_num = max(max_num, int(m.group(1)))
+    new_id = f"EV-{max_num + 1:03d}"
+    entry: dict[str, Any] = {
+        "id": new_id,
+        "status": "open",
+        "priority": args.priority,
+        "target_layer": args.layer,
+        "title": args.title,
+        "reason": args.reason or "研发实战复盘捕获的踩坑/新范式",
+        "created_at": date.today().isoformat(),
+    }
+    if args.skill:
+        entry["target_skill"] = args.skill
+    items.append(entry)
+    data["updated_at"] = date.today().isoformat()
+    BACKLOG_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"已写入演化待办 {new_id}: [{args.priority}] ({args.layer}) {args.title}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="dev-skill 分层技能库治理工具")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -677,8 +817,19 @@ def main() -> int:
     p_sync = sub.add_parser("sync", help="软链同步到 ~/.cursor/")
     p_sync.add_argument("--apply", action="store_true", help="真正执行（默认 dry-run）")
     p_sync.add_argument("--dry-run", action="store_true", help="仅预览计划")
+    p_sync.add_argument("--profile", choices=("full", "core", "unity", "pixi"), default="full", help="按引擎/场景裁剪挂载集")
     p_sync.add_argument("--include-rules", action="store_true", help="同时同步 rules/*.mdc")
     p_sync.add_argument("--cursor-dir", default="~/.cursor", help="Cursor 配置目录")
+
+    p_eval = sub.add_parser("eval-plan", help="生成 With-Skill vs Baseline A/B 盲测评测卡")
+    p_eval.add_argument("skill_id", help="目标 skill id")
+
+    p_cap = sub.add_parser("capture", help="将实战踩坑或经验一键登记到 evolution/backlog.json")
+    p_cap.add_argument("--layer", required=True, help="目标层级，如 04-platform")
+    p_cap.add_argument("--title", required=True, help="待办标题")
+    p_cap.add_argument("--skill", help="关联的既有 skill id（可选）")
+    p_cap.add_argument("--priority", choices=("P0", "P1", "P2", "P3"), default="P1")
+    p_cap.add_argument("--reason", help="背景与复盘原因")
 
     sub.add_parser("doctor", help="全量体检 + 重建索引 + 路由测试 + 生成报告")
 
@@ -710,6 +861,10 @@ def main() -> int:
         return cmd_new(args)
     if args.cmd == "sync":
         return cmd_sync(args)
+    if args.cmd == "eval-plan":
+        return cmd_eval_plan(args)
+    if args.cmd == "capture":
+        return cmd_capture(args)
     if args.cmd == "doctor":
         return cmd_doctor(args)
     return 1

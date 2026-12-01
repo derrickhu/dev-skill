@@ -2,53 +2,55 @@
 name: skill-evolver
 description: >-
   Audit, benchmark, and evolve the dev-skill library through a deterministic
-  keep-or-revert loop: capture postmortem lessons into skills, detect doc/config
-  drift, run trigger routing evals, manage lifecycle promotions or retirements,
-  and maintain evolution/backlog.json. Use when reviewing skill health, turning
-  a bug fix or new pipeline into a skill, or pruning outdated skills.
+  keep-or-revert loop: capture postmortem lessons into backlog, detect config
+  drift, run trigger routing evals and with-skill vs baseline A/B eval plans,
+  diagnose session skill misses, and manage lifecycle promotions or retirements.
+  Use when reviewing skill health, turning a bug fix into a skill, or pruning
+  outdated skills.
 ---
 
 # Skill Evolver（Skill 体系自迭代演化）
 
-Skill 仓库不是写完就封存的文档库，而是随团队项目、引擎版本和大模型能力持续演化的活系统。本技能负责执行**采集 → 体检 → 评测 → 定向修订（Keep-or-Revert）→ 晋升/退休**闭环。
+Skill 仓库随项目、引擎和模型能力持续演化。本技能执行 **采集 → 体检 → 触发与 A/B 评测 → 定向修订（Keep-or-Revert）→ 晋升/退休** 闭环。
 
-## 两类 Skill 的不同演化策略
+## 1. 两类 Skill 的不同演化策略
 
 | 类型（`meta.json -> kind`） | 演化重点 | 退休信号 |
 |---|---|---|
-| `capability_uplift`（能力增强型） | 随模型升级复测：模型默认就能稳定做好的技巧应瘦身或退休 | 裸模型连续通过 `evals.json` 且不加载 Skill 质量无下降 |
-| `studio_workflow`（团队流程固化型） | 盯紧**配置/代码漂移**：代理端口、目录路径、脚本名、引擎版本一变就同步修订 | 工具或管线被替代时迁入 `99-archive/` 并标 `replaced_by` |
+| `capability_uplift`（能力增强型） | 随模型升级跑 With-Skill vs Baseline A/B 盲测 | 裸模型不加载 Skill 也能稳定通过 `evals.json` 全部 assertions 时瘦身或退休 |
+| `studio_workflow`（团队流程固化型） | 盯紧**配置/路径漂移**（代理端口、导出脚本、平台规则） | 工具或管线被替代时迁入 `99-archive/` 并填 `replaced_by` |
 
-## 演化触发时机（何时跑本流程）
+## 2. 演化触发时机
 
-1. **踩坑回流**：某个真实问题花了 ≥2 轮排查（如 TapTap 裸 JSC 黑屏、微信 80051、B 站 412、代理回程慢），解决后立刻沉淀进对应 Skill 或写入 `evolution/backlog.json`。
-2. **工具/配置变更**：更换模型、代理端口、CDN 脚本或导出参数后，跑一次全仓漂移检测。
-3. **周期体检**：每完成一个项目里程碑或新增 ≥2 个 Skill 后，运行一次 `doctor`。
+1. **踩坑即时回流**：排查耗时 ≥2 轮的问题解决后，立刻登记到演化池或更新对应 Skill：
 
-## Keep-or-Revert 演化闭环
+```bash
+python3 /Users/huyi/dk_proj/dev-skill/scripts/skillctl.py capture \
+  --layer 04-platform --skill taptap-minigame-adapt --priority P1 \
+  --title "记录具体踩坑现象与根因" --reason "触发场景简述"
+```
+
+2. **会话失效复盘（借鉴 `diagnosing-superpowers`）**：某次对话里应该生效的 Skill 没触发、或触发了仍产出走偏，直接定位三件事：① `description`/关键词漏词 → 补 `evals.json` 反例；② 规则太模糊 → 改成确定性检查清单或脚本；③ 指令自相矛盾 → 清理旧残留。
+3. **周期全量体检**：每完成一个里程碑或新增 ≥2 个 Skill 后执行 `doctor`。
+
+## 3. Keep-or-Revert 演化闭环（含 A/B 评测）
 
 ```
-- [ ] 1. 体检基线：运行 doctor 产出当前健康度、漂移告警与路由命中率
-- [ ] 2. 分诊排期：从告警 + evolution/backlog.json 挑出 1 个明确改进点
-- [ ] 3. 最小改动：一次只改一个 Skill 或一类漂移，同步更新 meta.json 的 version 与 last_audited
-- [ ] 4. 确定性门禁：复跑 lint + test-routing；门禁未过则直接回滚，绝不带病合入
-- [ ] 5. 行为验证：对关键改动用正/负样例实测（有条件做改前 vs 改后 A/B 对比）
-- [ ] 6. 记账同步：更新 evolution/changelog.md、backlog.json 与 registry.json，并 sync 到 Cursor
+- [ ] 1. 体检基线：python3 scripts/skillctl.py doctor（静态 lint + 漂移 + 路由回归）
+- [ ] 2. 分诊排期：从告警或 evolution/backlog.json 挑出 1 个改进点
+- [ ] 3. 最小改动：一次只改一个 Skill 或一类漂移，更新 meta.json 的 version 与 last_audited
+- [ ] 4. 确定性门禁：复跑 doctor；lint 报错或路由回归掉分则直接回滚
+- [ ] 5. 效果 A/B 评测（重要改动/模型升级时）：生成评测卡跑 With-Skill vs Baseline 对比
+- [ ] 6. 记账同步：更新 evolution/changelog.md 与 backlog.json，执行 sync --apply
 ```
 
 ```bash
 cd /Users/huyi/dk_proj/dev-skill
 python3 scripts/skillctl.py doctor
-python3 scripts/skillctl.py test-routing
+python3 scripts/skillctl.py eval-plan <skill-id>   # 生成 With-Skill vs Baseline 盲测打分卡
 ```
 
-## 生命周期流转
+## 4. 生命周期与上下文预算控制
 
-- `draft`：刚沉淀、尚未经真实任务验证（`cursor_sync: false`）
-- `active`：通过 `lint`、`test-routing` 与至少 1 次实战验证（`cursor_sync: true`）
-- `deprecated`：已被新方案替代，移入 `skills/99-archive/`，填写 `relations.replaced_by`，`cursor_sync: false`
-
-## 演进记录规范
-
-- 未立即动工的新想法/坑点统一登记在 `evolution/backlog.json`（标明 `priority`、`target_layer`、`trigger_reason`）。
-- 每次正式修订在 `evolution/changelog.md` 追加一条简明记录（日期、版本、改了什么、修了什么漂移）。
+- `draft`（未同步 Cursor）→ 通过 `doctor` + 至少 1 次实战验证 → `active`（`cursor_sync: true`）→ 被替代后迁入 `skills/99-archive/`（`deprecated`，`cursor_sync: false`）。
+- 保持顶层活跃同步 Skill **≤ 28 个**；同类细节优先下沉到对应 Skill 的 `references/` 目录，或通过 `sync --profile unity|pixi|core` 按当前主力栈挂载，避免撑爆 Cursor 描述预算。

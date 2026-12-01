@@ -4,7 +4,7 @@
   "category": "design",
   "kind": "studio_workflow",
   "lifecycle": "active",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "立项方案、系统策划案与重构方案编写规范及工程 docs/ 序号管理",
   "keywords": [
     "立项方案",
@@ -25,6 +25,7 @@
   "relations": {
     "related": [
       "game-research-ref",
+      "game-prototype-floors",
       "game-balance-economy"
     ]
   },

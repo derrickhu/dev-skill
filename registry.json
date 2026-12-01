@@ -1,27 +1,30 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-01 09:06:26",
+  "generated_at": "2026-12-01 09:18:54",
   "stats": {
-    "total_skills": 23,
-    "active_skills": 22,
-    "cursor_synced_skills": 22,
+    "total_skills": 28,
+    "active_skills": 27,
+    "cursor_synced_skills": 27,
     "archived_skills": 1,
     "global_rules": 4,
-    "relation_edges": 51
+    "relation_edges": 71
   },
   "layers": {
     "00-meta": [
       "gamedev-router",
+      "plan-and-review",
       "skill-author",
       "skill-evolver"
     ],
     "01-design": [
       "game-balance-economy",
       "game-design-doc",
+      "game-prototype-floors",
       "game-research-ref"
     ],
     "02-engine": [
       "gameplay-feel-juice",
+      "minigame-ui-ux",
       "pixijs-ts-minigame",
       "unity-tuanjie"
     ],
@@ -35,13 +38,15 @@
     "04-platform": [
       "minigame-cdn-subpkg",
       "minigame-multiplatform-build",
+      "minigame-save-liveops",
       "taptap-minigame-adapt",
       "wechat-devtools-logs",
       "wechat-minigame-export"
     ],
     "05-qa-ops": [
       "game-perf-memory",
-      "game-qa-verification"
+      "game-qa-verification",
+      "systematic-debugging"
     ],
     "06-release": [
       "minigame-release-compliance"
@@ -63,7 +68,7 @@
       "category": "meta",
       "kind": "meta",
       "lifecycle": "active",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "summary": "分层游戏研发技能总路由器，按工程指纹与任务意图组合最少必要 Skill",
       "description": "Route game development tasks across the layered dev-skill system by detecting the target engine, platform, and task intent, then loading only the matching skills in priority order. Use when starting a cross-cutting game dev task, switching projects, or when unsure which specialized skill in dev-skill to apply.",
       "keywords": [
@@ -83,10 +88,11 @@
       ],
       "cursor_sync": true,
       "path": "skills/00-meta/gamedev-router",
-      "md_lines": 55,
+      "md_lines": 61,
       "scripts": [],
       "relations": {
         "related": [
+          "plan-and-review",
           "skill-author",
           "skill-evolver"
         ]
@@ -96,6 +102,50 @@
           "registry.json"
         ],
         "rules": []
+      },
+      "last_audited": "2026-12-01"
+    },
+    {
+      "id": "plan-and-review",
+      "layer": "00-meta",
+      "category": "meta",
+      "kind": "meta",
+      "lifecycle": "active",
+      "version": "1.0.0",
+      "summary": "复杂需求轻量任务规划、拆分可执行步骤与两阶段代码自审（Spec -> Code Quality）",
+      "description": "Structure complex game features or refactors before coding using a lightweight brainstorm, bite-sized implementation plan with exact file paths and verification steps, and two-stage review (spec compliance then code quality). Use when tackling multi-file systems, refactors, or ambiguous requirements.",
+      "keywords": [
+        "任务规划",
+        "拆解计划",
+        "两阶段审查",
+        "code review",
+        "代码审查",
+        "开发计划",
+        "自审",
+        "plan-and-review"
+      ],
+      "engines": [
+        "any"
+      ],
+      "platforms": [
+        "any"
+      ],
+      "cursor_sync": true,
+      "path": "skills/00-meta/plan-and-review",
+      "md_lines": 40,
+      "scripts": [],
+      "relations": {
+        "related": [
+          "gamedev-router",
+          "game-qa-verification",
+          "systematic-debugging"
+        ]
+      },
+      "grounding": {
+        "truth_sources": [],
+        "rules": [
+          "build-after-change.mdc"
+        ]
       },
       "last_audited": "2026-12-01"
     },
@@ -150,9 +200,9 @@
       "category": "meta",
       "kind": "meta",
       "lifecycle": "active",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "summary": "Skill 体系自迭代演化：踩坑回流、漂移审计、触发评测与生命周期晋升/退休",
-      "description": "Audit, benchmark, and evolve the dev-skill library through a deterministic keep-or-revert loop: capture postmortem lessons into skills, detect doc/config drift, run trigger routing evals, manage lifecycle promotions or retirements, and maintain evolution/backlog.json. Use when reviewing skill health, turning a bug fix or new pipeline into a skill, or pruning outdated skills.",
+      "description": "Audit, benchmark, and evolve the dev-skill library through a deterministic keep-or-revert loop: capture postmortem lessons into backlog, detect config drift, run trigger routing evals and with-skill vs baseline A/B eval plans, diagnose session skill misses, and manage lifecycle promotions or retirements. Use when reviewing skill health, turning a bug fix into a skill, or pruning outdated skills.",
       "keywords": [
         "自迭代",
         "演化",
@@ -172,14 +222,15 @@
       ],
       "cursor_sync": true,
       "path": "skills/00-meta/skill-evolver",
-      "md_lines": 54,
+      "md_lines": 56,
       "scripts": [],
       "relations": {
         "depends_on": [
           "skill-author"
         ],
         "related": [
-          "gamedev-router"
+          "gamedev-router",
+          "systematic-debugging"
         ]
       },
       "grounding": {
@@ -244,9 +295,9 @@
       "category": "design",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "summary": "立项方案、系统策划案与重构方案编写规范及工程 docs/ 序号管理",
-      "description": "Author and maintain structured game design documents, pitch proposals, feature specs, and refactoring plans inside the target project's docs/ folder using the studio's numbered naming convention. Use when explicitly asked to write or update game design docs, pitch docs, or system specs.",
+      "description": "Author and maintain structured game design documents, pitch proposals, feature specs, and refactoring plans inside the target project's docs/ folder using the studio's numbered naming convention, backed by genre pitfall references (tower-defense roguelike, match/merge puzzle). Use when explicitly asked to write or update game design docs, pitch docs, or system specs.",
       "keywords": [
         "立项方案",
         "策划案",
@@ -264,11 +315,12 @@
       ],
       "cursor_sync": true,
       "path": "skills/01-design/game-design-doc",
-      "md_lines": 38,
+      "md_lines": 40,
       "scripts": [],
       "relations": {
         "related": [
           "game-research-ref",
+          "game-prototype-floors",
           "game-balance-economy"
         ]
       },
@@ -280,6 +332,48 @@
         "rules": [
           "game-docs-location.mdc"
         ]
+      },
+      "last_audited": "2026-12-01"
+    },
+    {
+      "id": "game-prototype-floors",
+      "layer": "01-design",
+      "category": "design",
+      "kind": "studio_workflow",
+      "lifecycle": "active",
+      "version": "1.0.0",
+      "summary": "单问题白盒快速原型验证与 F1-F6 六层游戏品质底线（运行包 Done Gate）",
+      "description": "Guide rapid single-question playable prototypes and enforce layered game craft floors (loop, feel, audio, shell, live ops, done gate) from greybox to shippable quality. Use when starting a new game prototype, validating a core mechanic, or judging whether a playable build meets quality floors.",
+      "keywords": [
+        "白盒原型",
+        "快速原型",
+        "品质底线",
+        "可玩循环",
+        "done gate",
+        "试玩标准",
+        "prototype",
+        "craft floors"
+      ],
+      "engines": [
+        "any"
+      ],
+      "platforms": [
+        "any"
+      ],
+      "cursor_sync": true,
+      "path": "skills/01-design/game-prototype-floors",
+      "md_lines": 35,
+      "scripts": [],
+      "relations": {
+        "related": [
+          "game-design-doc",
+          "gameplay-feel-juice",
+          "game-qa-verification"
+        ]
+      },
+      "grounding": {
+        "truth_sources": [],
+        "rules": []
       },
       "last_audited": "2026-12-01"
     },
@@ -364,6 +458,55 @@
         "related": [
           "game-sfx-gen",
           "game-perf-memory"
+        ]
+      },
+      "grounding": {
+        "truth_sources": [],
+        "rules": []
+      },
+      "last_audited": "2026-12-01"
+    },
+    {
+      "id": "minigame-ui-ux",
+      "layer": "02-engine",
+      "category": "engine",
+      "kind": "capability_uplift",
+      "lifecycle": "active",
+      "version": "1.0.0",
+      "summary": "移动端小游戏竖屏安全区、微信/抖音胶囊按钮避让、触控热区与 uGUI/PixiJS UI 规范",
+      "description": "Design and implement mobile minigame HUD, menus, and layouts across Unity uGUI and PixiJS: portrait safe areas, WeChat/Douyin capsule button avoidance, touch targets, visual hierarchy, and event-driven HUD updates. Use when building or fixing game UI panels, HUD scaling, or layout overlap issues.",
+      "keywords": [
+        "安全区",
+        "胶囊按钮",
+        "胶囊",
+        "顶栏",
+        "刘海屏",
+        "ui布局",
+        "hud",
+        "触控热区",
+        "ugui适配",
+        "竖屏适配",
+        "minigame-ui-ux"
+      ],
+      "engines": [
+        "any"
+      ],
+      "platforms": [
+        "wechat",
+        "douyin",
+        "taptap",
+        "kuaishou",
+        "huawei"
+      ],
+      "cursor_sync": true,
+      "path": "skills/02-engine/minigame-ui-ux",
+      "md_lines": 32,
+      "scripts": [],
+      "relations": {
+        "related": [
+          "unity-tuanjie",
+          "pixijs-ts-minigame",
+          "taptap-minigame-adapt"
         ]
       },
       "grounding": {
@@ -818,6 +961,50 @@
       "last_audited": "2026-12-01"
     },
     {
+      "id": "minigame-save-liveops",
+      "layer": "04-platform",
+      "category": "platform",
+      "kind": "studio_workflow",
+      "lifecycle": "active",
+      "version": "1.0.0",
+      "summary": "小游戏版本化本地存档迁移、CloudBase 云函数/云存档、激励视频互斥与排行榜防刷",
+      "description": "Implement resilient minigame persistence, versioned save migration, CloudBase cloud functions/database sync, rewarded ad guards, and leaderboard integration across WeChat, Douyin, and TapTap. Use when designing save schemas, fixing lost progress, integrating rewarded video ads, or wiring CloudBase backend functions.",
+      "keywords": [
+        "存档",
+        "云存档",
+        "存档迁移",
+        "schemaversion",
+        "激励视频",
+        "广告防重入",
+        "cloudbase",
+        "排行榜",
+        "cloudfunctions"
+      ],
+      "engines": [
+        "any"
+      ],
+      "platforms": [
+        "wechat",
+        "douyin",
+        "taptap"
+      ],
+      "cursor_sync": true,
+      "path": "skills/04-platform/minigame-save-liveops",
+      "md_lines": 32,
+      "scripts": [],
+      "relations": {
+        "related": [
+          "minigame-multiplatform-build",
+          "minigame-release-compliance"
+        ]
+      },
+      "grounding": {
+        "truth_sources": [],
+        "rules": []
+      },
+      "last_audited": "2026-12-01"
+    },
+    {
       "id": "taptap-minigame-adapt",
       "layer": "04-platform",
       "category": "platform",
@@ -1005,9 +1192,9 @@
       "category": "qa-ops",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "summary": "改代码后强制构建、无头编检、逻辑单测、模拟器日志自查与调试文件清理闭环",
-      "description": "Run end-to-end verification after any game code, asset, or config change: project build, TypeScript typecheck, Vitest/Unity tests, headless compile check, and minigame simulator/log inspection. Use before reporting any game implementation task as complete.",
+      "description": "Enforce verification-before-completion after any game code, asset, or config change: run project builds, TypeScript typecheck, Vitest/Unity tests, headless compile checks, and minigame simulator/log inspection, never claiming success without fresh command output. Use before reporting any game implementation task as complete.",
       "keywords": [
         "交付自检",
         "构建验证",
@@ -1027,10 +1214,12 @@
       ],
       "cursor_sync": true,
       "path": "skills/05-qa-ops/game-qa-verification",
-      "md_lines": 36,
+      "md_lines": 37,
       "scripts": [],
       "relations": {
         "related": [
+          "systematic-debugging",
+          "plan-and-review",
           "wechat-devtools-logs",
           "unity-tuanjie",
           "pixijs-ts-minigame"
@@ -1041,6 +1230,49 @@
         "rules": [
           "build-after-change.mdc"
         ]
+      },
+      "last_audited": "2026-12-01"
+    },
+    {
+      "id": "systematic-debugging",
+      "layer": "05-qa-ops",
+      "category": "qa-ops",
+      "kind": "capability_uplift",
+      "lifecycle": "active",
+      "version": "1.0.0",
+      "summary": "四阶段系统化根因排错法：复现取证、归因追踪、单变量假设验证、纵深防御与踩坑回流",
+      "description": "Diagnose stubborn game bugs, black screens, crashes, desyncs, or flaky failures using a four-phase root-cause workflow: reproduce and collect evidence, trace root cause, test one minimal hypothesis at a time, and add defense-in-depth regression checks. Use whenever a bug is unclear or a first fix attempt fails.",
+      "keywords": [
+        "根因排查",
+        "系统排错",
+        "疑难bug",
+        "闪退排查",
+        "黑屏排查",
+        "复现取证",
+        "debug",
+        "systematic-debugging"
+      ],
+      "engines": [
+        "any"
+      ],
+      "platforms": [
+        "any"
+      ],
+      "cursor_sync": true,
+      "path": "skills/05-qa-ops/systematic-debugging",
+      "md_lines": 39,
+      "scripts": [],
+      "relations": {
+        "related": [
+          "game-qa-verification",
+          "wechat-devtools-logs",
+          "taptap-minigame-adapt",
+          "skill-evolver"
+        ]
+      },
+      "grounding": {
+        "truth_sources": [],
+        "rules": []
       },
       "last_audited": "2026-12-01"
     },
@@ -1128,12 +1360,32 @@
     {
       "from": "gamedev-router",
       "type": "related",
+      "to": "plan-and-review"
+    },
+    {
+      "from": "gamedev-router",
+      "type": "related",
       "to": "skill-author"
     },
     {
       "from": "gamedev-router",
       "type": "related",
       "to": "skill-evolver"
+    },
+    {
+      "from": "plan-and-review",
+      "type": "related",
+      "to": "gamedev-router"
+    },
+    {
+      "from": "plan-and-review",
+      "type": "related",
+      "to": "game-qa-verification"
+    },
+    {
+      "from": "plan-and-review",
+      "type": "related",
+      "to": "systematic-debugging"
     },
     {
       "from": "skill-author",
@@ -1154,6 +1406,11 @@
       "from": "skill-evolver",
       "type": "related",
       "to": "gamedev-router"
+    },
+    {
+      "from": "skill-evolver",
+      "type": "related",
+      "to": "systematic-debugging"
     },
     {
       "from": "game-balance-economy",
@@ -1173,7 +1430,27 @@
     {
       "from": "game-design-doc",
       "type": "related",
+      "to": "game-prototype-floors"
+    },
+    {
+      "from": "game-design-doc",
+      "type": "related",
       "to": "game-balance-economy"
+    },
+    {
+      "from": "game-prototype-floors",
+      "type": "related",
+      "to": "game-design-doc"
+    },
+    {
+      "from": "game-prototype-floors",
+      "type": "related",
+      "to": "gameplay-feel-juice"
+    },
+    {
+      "from": "game-prototype-floors",
+      "type": "related",
+      "to": "game-qa-verification"
     },
     {
       "from": "game-research-ref",
@@ -1189,6 +1466,21 @@
       "from": "gameplay-feel-juice",
       "type": "related",
       "to": "game-perf-memory"
+    },
+    {
+      "from": "minigame-ui-ux",
+      "type": "related",
+      "to": "unity-tuanjie"
+    },
+    {
+      "from": "minigame-ui-ux",
+      "type": "related",
+      "to": "pixijs-ts-minigame"
+    },
+    {
+      "from": "minigame-ui-ux",
+      "type": "related",
+      "to": "taptap-minigame-adapt"
     },
     {
       "from": "pixijs-ts-minigame",
@@ -1301,6 +1593,16 @@
       "to": "minigame-cdn-subpkg"
     },
     {
+      "from": "minigame-save-liveops",
+      "type": "related",
+      "to": "minigame-multiplatform-build"
+    },
+    {
+      "from": "minigame-save-liveops",
+      "type": "related",
+      "to": "minigame-release-compliance"
+    },
+    {
       "from": "taptap-minigame-adapt",
       "type": "depends_on",
       "to": "pixijs-ts-minigame"
@@ -1353,6 +1655,16 @@
     {
       "from": "game-qa-verification",
       "type": "related",
+      "to": "systematic-debugging"
+    },
+    {
+      "from": "game-qa-verification",
+      "type": "related",
+      "to": "plan-and-review"
+    },
+    {
+      "from": "game-qa-verification",
+      "type": "related",
       "to": "wechat-devtools-logs"
     },
     {
@@ -1364,6 +1676,26 @@
       "from": "game-qa-verification",
       "type": "related",
       "to": "pixijs-ts-minigame"
+    },
+    {
+      "from": "systematic-debugging",
+      "type": "related",
+      "to": "game-qa-verification"
+    },
+    {
+      "from": "systematic-debugging",
+      "type": "related",
+      "to": "wechat-devtools-logs"
+    },
+    {
+      "from": "systematic-debugging",
+      "type": "related",
+      "to": "taptap-minigame-adapt"
+    },
+    {
+      "from": "systematic-debugging",
+      "type": "related",
+      "to": "skill-evolver"
     },
     {
       "from": "minigame-release-compliance",

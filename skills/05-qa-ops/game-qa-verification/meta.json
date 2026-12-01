@@ -4,7 +4,7 @@
   "category": "qa-ops",
   "kind": "studio_workflow",
   "lifecycle": "active",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "改代码后强制构建、无头编检、逻辑单测、模拟器日志自查与调试文件清理闭环",
   "keywords": [
     "交付自检",
@@ -26,6 +26,8 @@
   "cursor_sync": true,
   "relations": {
     "related": [
+      "systematic-debugging",
+      "plan-and-review",
       "wechat-devtools-logs",
       "unity-tuanjie",
       "pixijs-ts-minigame"

@@ -14,6 +14,7 @@
 | **4** | BiRefNet 推理报 `Input type (float) and bias type (c10::Half) should be the same` | BiRefNet 权重在部分版本下为 fp16/bf16，而 `ToTensor()` 默认输出 fp32 | 输入张量显式对齐模型 dtype：`.to("cuda", dtype=next(BIREFNET_MODEL.parameters()).dtype)` |
 | **5** | BiRefNet 加载报 `SafetensorError: Error while deserializing header: header too large` | 上次 Colab 断连时 Google Drive FUSE 缓存的 `model.safetensors` 写入不完整 | 捕获 `SafetensorError` 自动 `shutil.rmtree` Drive 对应缓存目录并 `force_download=True` 重拉 |
 | **6** | **T4 (`sm_75`) 跑 See-Through 无论输入分辨率大小均报 `CUDA out of memory. Tried to allocate 19.84 GiB`** | See-Through 内部固定高分辨率 ~20 层 3D 注意力；T4 不支持 `bf16` FlashAttention-2 / MemEfficient SDPA，退化为 $O(N^2)$ Math 注意力 | 当 `cc_major < 8`（T4）时自动注入轻量 SDPA 包装器：长序列 `bf16/fp32` 临时转 `fp16` 走 Cutlass `mem_efficient_sdp`（显存从 19.84GB 降至 <0.5GB）再转回原 dtype，同时叠加 `--resolution 1024 --group_offload` |
+| **7** | **L4 (`22GB VRAM`, `53GB RAM`) 跑 See-Through 卡顿 >18 分钟并触发 `HTTP 530`（Colab 容器/隧道断开）** | 原先在 `VRAM < 32GB` 时给 L4 也强开了 `--group_offload`，导致多阶段模型反复在 53GB CPU RAM 与 GPU 间搬运（又慢又吃 RAM）；且 `subprocess.run(capture_output=True)` 无流式日志，首次下载大权重期间完全黑盒 | 仅在 `VRAM_GB < 18.0`（如 T4）才加 `--group_offload`，L4 (22GB) 直接跑原生 `bf16` 全 GPU 模式（官方仅需 12–16GB VRAM）；改为 `subprocess.Popen` 逐行流式打印并实时刷新 `JOBS[jid]["detail"]`，告别盲等 |
 
 ---
 

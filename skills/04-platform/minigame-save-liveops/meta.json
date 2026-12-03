@@ -4,8 +4,8 @@
   "category": "platform",
   "kind": "studio_workflow",
   "lifecycle": "active",
-  "version": "1.1.0",
-  "summary": "版本化存档迁移、CloudBase 云存档竞态、微信激励 multiton、启动转发与 GM 真机封锁",
+  "version": "1.2.0",
+  "summary": "版本化存档迁移、Unity/Pixi 双端 CloudBase 云存档与离线结算、微信激励 multiton、启动转发与 GM 封锁",
   "keywords": [
     "存档",
     "云存档",
@@ -48,6 +48,6 @@
     "truth_sources": [],
     "rules": []
   },
-  "last_audited": "2026-12-01",
+  "last_audited": "2026-12-03",
   "owner": "dk-studio"
 }

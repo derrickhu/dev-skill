@@ -4,8 +4,8 @@
   "category": "engine",
   "kind": "studio_workflow",
   "lifecycle": "active",
-  "version": "1.1.0",
-  "summary": "团结/Unity 2022.3 C#、ArtCdn、无头编检与微信工程前置清单",
+  "version": "1.2.0",
+  "summary": "团结/Unity 2022.3 C#、ArtCdn、无头编检、Unity MCP Play Mode 截图验收与微信认证标识规范",
   "keywords": [
     "unity",
     "团结",
@@ -18,10 +18,14 @@
     "code_2",
     "code_3",
     "game2d_cat",
+    "mori-rosa",
     "buildTarget",
     "WeixinMiniGame",
     "activeSubplatform",
-    "WX.InitSDK"
+    "WX.InitSDK",
+    "unityMCP",
+    "MCP截图验收",
+    "expectedBundleIdentifier"
   ],
   "engines": [
     "unity-tuanjie"
@@ -49,6 +53,6 @@
       "art-quality-over-package-size.mdc"
     ]
   },
-  "last_audited": "2026-12-01",
+  "last_audited": "2026-12-03",
   "owner": "dk-studio"
 }

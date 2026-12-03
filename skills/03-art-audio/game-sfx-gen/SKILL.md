@@ -143,8 +143,12 @@ API 的 `duration_seconds` 下限是 0.5s，但 UI 点击这类需要 0.15~0.2s�
 ## 与游戏项目集成时的注意
 
 - **短音效必须留在包内**，不要走 CDN。它们要求按下即响，且一旦 CDN 清单漏登记就会整局静音。只有 BGM 值得走 CDN。
-- 生成后核对实际字节数与时长（脚本会打印）。若某条明显偏大，多半是没裁到静音或时长给太长。
-- 微信小游戏用 mp3 最稳。
+- 生成后核对实际字节数、前导静音（目标 `0.0ms`）与峰值响度（目标 `-0.5 ~ -3.5 dB`，警惕模型偶尔吐出 `-40dB` 级别的近哑音废条，需用脚本自动审计并重制）。
+- 微信小游戏用 mp3 最稳；运行期必须监听 `WX.OnAudioInterruptionBegin` / `OnAudioInterruptionEnd` 与 `OnHide` / `OnShow`，并在首次触摸解锁 WebAudio，防止来电或切后台后永久断音。
+- **三层音轨响度与 Unity 分级压缩参考**（`mori-rosa` 58 轨实测基准）：
+  - **BGM（Lyria）**：按精确 BPM 小节做 `1.5~2.4s` 交叉淡化无缝循环 + 两遍 EBU R128 归一化至 **`-16.4 LUFS`**；Unity 导入用 `Stereo + CompressedInMemory + Vorbis q=0.38 + 32000Hz`；捷报/Boss/弹窗自动触发 BGM 闪避（Ducking）。
+  - **环境底噪（ElevenLabs `--loop`）**：归一化至 **`-20 ~ -21 LUFS`**；Unity 导入用 `Mono + CompressedInMemory + 22050Hz`；弹窗打开压低底噪。
+  - **短 SFX（ElevenLabs）**：Unity 导入用 `Mono + DecompressOnLoad`；其中 `sfx_ui_*` / 对白打字音保留 **`44100Hz`** 以守住清脆高频瞬态，其余世界/战斗音可压至 `22050Hz`；连拾/连击配合 `PlayCombo` 递增变调提爽感。
 
 ## BGM
 

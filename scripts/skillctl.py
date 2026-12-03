@@ -287,15 +287,15 @@ def run_lint() -> tuple[list[str], list[str], list[dict[str, Any]]]:
                 if not (s["path"] / ref_match).exists():
                     errors.append(f"[{rel}] SKILL.md 引用了不存在的参考文档: {ref_match}")
 
-    # Context Budget 哨兵：提醒控制同步到 Cursor 的顶层 Skill 总数
+    # 防膨胀软提醒：不死守硬上限，仅在活跃顶层 Skill 偏多时提醒核查是否存在重复可合并项
     synced_count = sum(
         1 for s in skills
         if (s["meta"] or {}).get("lifecycle") == "active" and (s["meta"] or {}).get("cursor_sync")
     )
-    if synced_count > 28:
+    if synced_count > 40:
         warnings.append(
-            f"[context-budget] 当前同步 Cursor 的活跃 Skill 已达 {synced_count} 个（建议上限 28），"
-            "请考虑把细分内容下沉为 references/ 或使用 `skillctl.py sync --profile unity|pixi|core`"
+            f"[context-budget] 当前同步 Cursor 的活跃 Skill 已达 {synced_count} 个（非硬上限），"
+            "建议复查是否有重复项可合并/下沉至 references/，或按需使用 `skillctl.py sync --profile unity|pixi|core`"
         )
 
     return errors, warnings, skills

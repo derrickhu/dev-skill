@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-03 21:56:31",
+  "generated_at": "2026-12-03 21:57:25",
   "stats": {
     "total_skills": 31,
     "active_skills": 30,
     "cursor_synced_skills": 30,
     "archived_skills": 1,
-    "global_rules": 4,
+    "global_rules": 5,
     "relation_edges": 89
   },
   "layers": {
@@ -61,6 +61,7 @@
   "rules": [
     "art-quality-over-package-size.mdc",
     "build-after-change.mdc",
+    "dev-skill-flywheel.mdc",
     "game-docs-location.mdc",
     "vertex-image-proxy.mdc"
   ],
@@ -483,9 +484,9 @@
       "category": "engine",
       "kind": "capability_uplift",
       "lifecycle": "active",
-      "version": "1.1.0",
-      "summary": "竖屏安全区、胶囊避让真机细则、触控热区、uGUI/Pixi UI 与参考案例拆解方法",
-      "description": "Design and implement mobile minigame HUD, menus, and layouts across Unity uGUI and PixiJS: portrait safe areas, WeChat/Douyin capsule button avoidance, touch targets, visual hierarchy, UI case analysis method, and event-driven HUD updates. Use when building or fixing game UI panels, HUD scaling, layout overlap, or learning from reference game UIs.",
+      "version": "1.2.0",
+      "summary": "竖屏安全区、胶囊避让真机细则、触控热区、商业漫画 UI 精修与 TMP 中文字体烘焙、参考案例拆解",
+      "description": "Design, polish, and implement mobile minigame HUD, menus, and layouts across Unity uGUI and PixiJS: portrait safe areas, WeChat/Douyin capsule button avoidance, Width-First scaling, touch targets, visual hierarchy, 9-slice progress bars, Unity TMP Chinese SDF font baking, UI case analysis method, and event-driven HUD updates. Use when building or fixing game UI panels, HUD scaling, text alignment/overlap, ugly frames, TMP missing glyphs/pink shaders, or learning from reference game UIs.",
       "keywords": [
         "安全区",
         "胶囊按钮",
@@ -501,7 +502,12 @@
         "menuRect",
         "safeArea",
         "UI案例",
-        "配色拆解"
+        "配色拆解",
+        "TMP字体",
+        "SDF烘焙",
+        "进度条变形",
+        "Width-First",
+        "文字居中"
       ],
       "engines": [
         "any"
@@ -515,7 +521,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/02-engine/minigame-ui-ux",
-      "md_lines": 39,
+      "md_lines": 41,
       "scripts": [],
       "relations": {
         "related": [
@@ -528,7 +534,7 @@
         "truth_sources": [],
         "rules": []
       },
-      "last_audited": "2026-12-01"
+      "last_audited": "2026-12-03"
     },
     {
       "id": "paperdoll-2d-ik-rig",
@@ -718,9 +724,9 @@
       "category": "engine",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.1.0",
-      "summary": "团结/Unity 2022.3 C#、ArtCdn、无头编检与微信工程前置清单",
-      "description": "Develop, structure, compile-check, and manage assets for Tuanjie/Unity 2022.3 LTS minigame projects (such as code_2, code_3, game2D_cat, black-rosa, srpg-rosa). Use when writing Unity C# scripts, uGUI/Sprite code, ArtImporter rules, ArtCdn AssetBundles, Editor tools, WeChat project setup, or running Tuanjie batchmode checks.",
+      "version": "1.2.0",
+      "summary": "团结/Unity 2022.3 C#、ArtCdn、无头编检、Unity MCP Play Mode 截图验收与微信认证标识规范",
+      "description": "Develop, structure, compile-check, MCP-verify, and manage assets for Tuanjie/Unity 2022.3 LTS minigame projects (such as code_2, code_3, game2D_cat, black-rosa, mori-rosa, srpg-rosa). Use when writing Unity C# scripts, uGUI/Sprite code, ArtImporter rules, ArtCdn AssetBundles, Editor tools, WeChat project setup/bundle identifier changes, running Tuanjie batchmode checks, or running Unity MCP Play Mode screenshot verification.",
       "keywords": [
         "unity",
         "团结",
@@ -733,10 +739,14 @@
         "code_2",
         "code_3",
         "game2d_cat",
+        "mori-rosa",
         "buildTarget",
         "WeixinMiniGame",
         "activeSubplatform",
-        "WX.InitSDK"
+        "WX.InitSDK",
+        "unityMCP",
+        "MCP截图验收",
+        "expectedBundleIdentifier"
       ],
       "engines": [
         "unity-tuanjie"
@@ -747,7 +757,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/02-engine/unity-tuanjie",
-      "md_lines": 43,
+      "md_lines": 41,
       "scripts": [],
       "relations": {
         "related": [
@@ -767,7 +777,7 @@
           "art-quality-over-package-size.mdc"
         ]
       },
-      "last_audited": "2026-12-01"
+      "last_audited": "2026-12-03"
     },
     {
       "id": "colab-gpu-studio",
@@ -879,9 +889,9 @@
       "category": "art-audio",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.2.0",
-      "summary": "端到端美术管线 + 提示词硬经验、精灵表 QC、分层地图与等距装修参考",
-      "description": "End-to-end game art asset pipeline: design prompts, generate images with Vertex AI (vertex-media), split grids, remove backgrounds, crop/trim, and deliver final assets. Use when the user asks to generate game art, character sprites, item icons, UI assets, map/prop sheets, iso deco art, or batch image asset production for games.",
+      "version": "1.3.0",
+      "summary": "端到端美术管线 + 画面质感统一与冷暖分层、提示词硬经验、精灵表 QC、分层地图与等距装修参考",
+      "description": "End-to-end game art asset pipeline and 2D/2.5D visual polish methodology: design prompts, unify art style and cool-ground vs warm-foreground color layering, generate images with Vertex AI (vertex-media), split grids, remove backgrounds, crop/trim, and deliver final assets. Use when the user asks to generate game art, character sprites, item icons, UI assets, map/prop sheets, iso deco art, fix muddy/flat game visuals or ground-foreground contrast, or batch image asset production for games.",
       "keywords": [
         "美术管线",
         "宫格",
@@ -897,7 +907,13 @@
         "精灵表",
         "分层地图",
         "等距装修",
-        "scale_profile"
+        "scale_profile",
+        "冷暖分层",
+        "地面饱和度",
+        "画面质感",
+        "图底分离",
+        "双通道遮罩",
+        "画风统一"
       ],
       "engines": [
         "any"
@@ -907,7 +923,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/03-art-audio/game-art-pipeline",
-      "md_lines": 88,
+      "md_lines": 91,
       "scripts": [
         "crop_trim.py",
         "split_grid.py"
@@ -927,7 +943,7 @@
           "art-quality-over-package-size.mdc"
         ]
       },
-      "last_audited": "2026-12-01"
+      "last_audited": "2026-12-03"
     },
     {
       "id": "game-sfx-gen",
@@ -935,8 +951,8 @@
       "category": "art-audio",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.1.0",
-      "summary": "ElevenLabs 批量生成游戏短音效（点击/受击/拾取/技能）并做去静音与压限后处理",
+      "version": "1.2.0",
+      "summary": "ElevenLabs 批量生成游戏短音效（去静音/压限）+ 三层响度基准与 Unity/微信分级压缩防断音",
       "description": "Generate short game sound effects (clicks, hits, pickups, skill casts) via ElevenLabs, then compress them to minigame-ready mp3. Use for those short SFX only. Background music and voiceover go to vertex-media (Lyria and Gemini TTS), not Suno.",
       "keywords": [
         "短音效",
@@ -956,7 +972,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/03-art-audio/game-sfx-gen",
-      "md_lines": 158,
+      "md_lines": 162,
       "scripts": [
         "gen_sfx.py"
       ],
@@ -972,7 +988,7 @@
         ],
         "rules": []
       },
-      "last_audited": "2026-12-01"
+      "last_audited": "2026-12-03"
     },
     {
       "id": "remove-background",
@@ -1193,8 +1209,8 @@
       "category": "platform",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.1.0",
-      "summary": "版本化存档迁移、CloudBase 云存档竞态、微信激励 multiton、启动转发与 GM 真机封锁",
+      "version": "1.2.0",
+      "summary": "版本化存档迁移、Unity/Pixi 双端 CloudBase 云存档与离线结算、微信激励 multiton、启动转发与 GM 封锁",
       "description": "Implement resilient minigame persistence, versioned save migration, CloudBase cloud sync, rewarded ad guards (WeChat multiton), share-menu boot, GM-only-on-devtools, and leaderboard integration across WeChat, Douyin, and TapTap. Use when designing save schemas, fixing lost progress, tutorial completion flags, rewarded video ads, or CloudBase backends.",
       "keywords": [
         "存档",
@@ -1241,7 +1257,7 @@
         "truth_sources": [],
         "rules": []
       },
-      "last_audited": "2026-12-01"
+      "last_audited": "2026-12-03"
     },
     {
       "id": "taptap-minigame-adapt",
@@ -1525,8 +1541,8 @@
       "category": "release",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.0.0",
-      "summary": "微信/抖音/TapTap 提审清单、TapTap 敬请期待改正式上线与软著材料准备",
+      "version": "1.1.0",
+      "summary": "微信/抖音/TapTap 提审清单、TapTap 敬请期待改正式上线与一体化软著材料编写校验规范",
       "description": "Handle minigame submission, store listing state transitions, pre-filing qualifications, and China software copyright (软著) preparation across WeChat, Douyin, and TapTap. Use when preparing store submission, fixing \"敬请期待\" not playable on TapTap, or generating softcopyright materials.",
       "keywords": [
         "提审",
@@ -1548,7 +1564,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/06-release/minigame-release-compliance",
-      "md_lines": 31,
+      "md_lines": 32,
       "scripts": [],
       "relations": {
         "related": [
@@ -1560,7 +1576,7 @@
         "truth_sources": [],
         "rules": []
       },
-      "last_audited": "2026-12-01"
+      "last_audited": "2026-12-03"
     },
     {
       "id": "gemini-image-gen",

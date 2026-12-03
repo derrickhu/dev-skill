@@ -29,3 +29,4 @@ description: >-
 
 - 各工程软著文档与源码抽提统一放在 `<工程>/softcopyright/`（不要放仓库根目录）。
 - 准备鉴别材料时：只抽取项目自研核心源码（排除 `Packages/`、第三方 SDK、自动生成代码、构建产物），保证前后各 30 页（或总计不足 60 页则全量）、每页 ≥50 行有效代码、无空白页与注释堆砌，版本名与申请表完全一致。
+- **一体化设计说明书写法、竖屏多图并排排版、去竞品/去密钥自动审计与登记表字数硬限**详见 [references/softcopyright-guide.md](references/softcopyright-guide.md)。

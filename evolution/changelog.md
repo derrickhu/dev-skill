@@ -1,5 +1,17 @@
 # Skill 研发体系演进日志
 
+## 2026-12-03 — v1.4.0 回流 `mori-rosa` 商业化画面、UI/TMP、Unity MCP、音频、云存档与软著实战经验
+
+遵循 Context Budget 红线（保持活跃顶层 Skill 28/28 不膨胀），将 `mori-rosa`（《末日囤货狂》）全周期实机改造中验证有效的方法论精准下沉至 6 个既有 Skill 的 `references/` 与主文档，并正式关闭演化项 **`EV-003`**：
+
+- **`03-art-audio/game-art-pipeline`**（v1.3.0）：新增 [`references/visual-hierarchy-and-color-layering.md`](../skills/03-art-audio/game-art-pipeline/references/visual-hierarchy-and-color-layering.md)，系统总结「2D/2.5D 画面质感统一与冷暖分层方法论」——地面压低饱和度并偏冷（`_SatScale=0.78`、`_GroundTint=(0.86,0.90,0.88)`）托起中景暖木建筑与前景高对比主角、R/G 双通道林缘/深林腐蚀遮罩配方、禁全屏浑浊暖黄滤镜、连续底面去接缝与统一 Art Bible/墨线四刀流自检表。
+- **`02-engine/minigame-ui-ux`**（v1.2.0）：新增 [`references/comic-ui-polish-and-tmp.md`](../skills/02-engine/minigame-ui-ux/references/comic-ui-polish-and-tmp.md)，沉淀竖屏 `Width-First`（`matchWidthOrHeight=0`）与 Design Token 字号底线（≥18px）、防进度条畸形/文字偏移重叠排查清单、下半屏轻抽屉原则，以及 Unity TMP 中文字体子集烘焙两大深坑（`FontEngine.UnloadAllFontFaces()` 防句柄缓存乱码 + `AlwaysIncludedShaders` 注册 `Distance Field` 防微信端粉块）。
+- **`02-engine/unity-tuanjie`**（v1.2.0，关闭 `EV-003`）：新增 [`references/unity-mcp-verification.md`](../skills/02-engine/unity-tuanjie/references/unity-mcp-verification.md)，固化 Unity MCP Play Mode 运行、Console 零错检查、双分辨率（`1170×2532` + `720×1280`）截图 6 项视觉红线、Missing Script 零容忍，以及团结引擎微信小游戏认证包名标识符四处同步修改规范。
+- **`03-art-audio/game-sfx-gen`**（v1.2.0）：补充三层音轨响度基线（BGM `-16.4 LUFS` / 环境底噪 `-20~-21 LUFS` / 短 SFX `-0.5~-3.5dB` 且防 `-40dB` 近哑音废条）、Unity 分级压缩（UI 保留 `44100Hz DecompressOnLoad`）及微信来电/切后台音频恢复监听。
+- **`04-platform/minigame-save-liveops`**（v1.2.0）：在 `references/cloud-save-and-ads.md` 补充 Unity/团结端本地主备双槽轮转、128B Base64 网格压缩、12 小时离线结算（负向倒计时离线暂停）以及 CloudBase `tcb:CreateCloudBaseGWAPI` 必设 `PathTransmission: 1` 等实操踩坑。
+- **`06-release/minigame-release-compliance`**（v1.1.0）：新增 [`references/softcopyright-guide.md`](../skills/06-release/minigame-release-compliance/references/softcopyright-guide.md)，固化「玩法 + 实机图 + 源码」一体化说明书结构、竖屏双图并排与防孤立表头/标题控制、去竞品词/去 32 位密钥自动扫描与登记表字数精准校验。
+- **全局规则层新增 [`rules/dev-skill-flywheel.mdc`](../rules/dev-skill-flywheel.mdc)**（同步写入本机 Antigravity 全局规则 `~/.gemini/config/GEMINI.md`）：建立全项目通用「先查 `dev-skill` 下限参考 → 主动探索更高上限不死板照搬 → 实机验证成功后再回流更新」双向飞轮规范。
+
 ## 2026-12-03 — v1.3.0 新增 Colab 远端 GPU 工作站 Skill（视频生成 + 2D 拆层/抠图/微动效）
 
 从 `game2D_duanju` 真实部署与美术实机验收实战中抽象出跨项目可复用技能 **`03-art-audio/colab-gpu-studio`**：

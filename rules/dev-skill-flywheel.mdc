@@ -1,0 +1,22 @@
+---
+description: 跨项目经验飞轮：新项目参考 dev-skill 保底并主动探索更高上限，成功实证的技术升级及时回流更新 dev-skill
+alwaysApply: true
+---
+
+# 跨项目经验飞轮：参考保底、探索上限、实证回流
+
+团队跨项目游戏研发经验统一沉淀于 `/Users/rosa/rosa_games/dev-skill`。所有游戏仓库遵循「**先查下限 → 探索上限 → 实证回流**」双向演化闭环。
+
+## 1. 新项目启动 / 核心模块开工：参考而非教条
+
+1. 开工或出方案前，先查 `/Users/rosa/rosa_games/dev-skill`（`registry.json` / `gamedev-router` 及对应 Skill 的 `references/`），把历史验证过的避坑红线与实测参数作为**起点基线**，不重复交学费。
+2. **禁止盲从旧 Skill**：既有经验只保下限、不锁上限。每个新项目或重大改版都要结合最新模型能力、引擎特性与更高品质目标，主动探索更先进的美术管线、渲染分层、架构或工具链做法。
+
+## 2. 项目优化 / 技术升级后：仅回流已实证的成功案例
+
+1. 凡任意项目完成画质、UI、手感、音频、架构、存档、构建或合规方面的显著技术升级，或排查解决高频/高耗时深坑，且**已通过实机运行与用户验收确认效果优于旧方案**时，主动检查 `/Users/rosa/rosa_games/dev-skill` 是否需要新增、升级或替代旧内容。
+2. 回流时只沉淀**跨项目通用方法论、定量参数、Shader/脚本配方与检查清单**，剔除具体单项目业务耦合。
+3. 严格遵守 `dev-skill` 演进纪律：
+   - **优先合并/下沉防重复，不死守固定数量上限**：优先评估是否适合扩充或下沉至既有 Skill 的 `references/`；确有独立领域与触发边界需要时，直接新增顶层 Skill（需要控上下文时用 `sync --profile` 按栈挂载）；
+   - 同步更新 `SKILL.md` / `meta.json` / `evals.json` / `evolution/changelog.md`（若替换旧做法，同步标明替代关系）；
+   - 改动后必须运行 `python3 /Users/rosa/rosa_games/dev-skill/scripts/skillctl.py doctor` 验证 0 错误与路由回归 100%。

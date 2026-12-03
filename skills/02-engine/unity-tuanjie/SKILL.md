@@ -1,11 +1,12 @@
 ---
 name: unity-tuanjie
 description: >-
-  Develop, structure, compile-check, and manage assets for Tuanjie/Unity 2022.3
-  LTS minigame projects (such as code_2, code_3, game2D_cat, black-rosa,
-  srpg-rosa). Use when writing Unity C# scripts, uGUI/Sprite code, ArtImporter
-  rules, ArtCdn AssetBundles, Editor tools, WeChat project setup, or running
-  Tuanjie batchmode checks.
+  Develop, structure, compile-check, MCP-verify, and manage assets for
+  Tuanjie/Unity 2022.3 LTS minigame projects (such as code_2, code_3,
+  game2D_cat, black-rosa, mori-rosa, srpg-rosa). Use when writing Unity C#
+  scripts, uGUI/Sprite code, ArtImporter rules, ArtCdn AssetBundles, Editor
+  tools, WeChat project setup/bundle identifier changes, running Tuanjie
+  batchmode checks, or running Unity MCP Play Mode screenshot verification.
 ---
 
 # 团结 / Unity 2022.3 LTS 小游戏开发规范
@@ -19,13 +20,10 @@ description: >-
 - **C# 与 `.meta` 纪律**：移动/重命名文件必须连带 `.meta` 一起操作，绝不手写重复 GUID。
 - **代码分层**：战斗核心逻辑尽量与 MonoBehaviour/uGUI 视图解耦，纯规则和公式可在 `Assets/Tests` 独立跑测。
 
-## 2. 微信接入与批处理
+## 2. 微信接入、Unity MCP 验收与批处理
 
-新工程 / 首次导出前读 [references/wechat-project-checklist.md](references/wechat-project-checklist.md)：
-
-- `activeSubplatform: 1`、ugui、`WX.InitSDK`、symbols ignore
-- **批处理必带 `-buildTarget WeixinMiniGame`**
-- GUI 开着时导出走 `wechat-minigame-export` 影子目录，**绝不 kill GUI**
+- 新工程 / 首次导出前读 [references/wechat-project-checklist.md](references/wechat-project-checklist.md)：`activeSubplatform: 1`、ugui、`WX.InitSDK`、symbols ignore、批处理必带 `-buildTarget WeixinMiniGame`、GUI 开着时导出走 `wechat-minigame-export` 影子目录（**绝不 kill GUI**）。
+- 改功能/UI/美术后跑 **Unity MCP Play Mode 实机验收、双分辨率截图检查与微信包名认证标识修改**，见 [references/unity-mcp-verification.md](references/unity-mcp-verification.md)。
 
 ```bash
 /Applications/Tuanjie/Tuanjie.app/Contents/MacOS/Tuanjie \

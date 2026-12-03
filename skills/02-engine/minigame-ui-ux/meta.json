@@ -4,8 +4,8 @@
   "category": "engine",
   "kind": "capability_uplift",
   "lifecycle": "active",
-  "version": "1.1.0",
-  "summary": "竖屏安全区、胶囊避让真机细则、触控热区、uGUI/Pixi UI 与参考案例拆解方法",
+  "version": "1.2.0",
+  "summary": "竖屏安全区、胶囊避让真机细则、触控热区、商业漫画 UI 精修与 TMP 中文字体烘焙、参考案例拆解",
   "keywords": [
     "安全区",
     "胶囊按钮",
@@ -21,7 +21,12 @@
     "menuRect",
     "safeArea",
     "UI案例",
-    "配色拆解"
+    "配色拆解",
+    "TMP字体",
+    "SDF烘焙",
+    "进度条变形",
+    "Width-First",
+    "文字居中"
   ],
   "engines": [
     "any"
@@ -45,6 +50,6 @@
     "truth_sources": [],
     "rules": []
   },
-  "last_audited": "2026-12-01",
+  "last_audited": "2026-12-03",
   "owner": "dk-studio"
 }

@@ -71,3 +71,16 @@ wx.createRewardedVideoAd({ adUnitId, multiton: true })
 ## 7. 经分
 
 `session_start` 必须在 `setAnalyticsUserId` 之后，否则 DAU 双计。
+
+## 8. 团结/Unity 端云存档与 CloudBase 网关踩坑
+
+参考：`mori-rosa`（`ForestSaveData` / `ForestSaveManager` / `MoriCloudSync` / `mori-api`）。
+
+- **本地主备双槽轮转**：写入 `save_v1` 前先将上一份校验通过的 JSON 轮转到 `save_v1_bak`，读档遇损自动回退备份槽；高频变化用零分配状态哈希做 0.5s 脏检 + 1s 本地防抖 + 5s 云端聚合防抖，里程碑与 `OnHide` 立即 `FlushNow`。
+- **紧凑编码防超限**：Unity 用 `JsonUtility`（IL2CPP/WebAssembly 零反射风险）；大网格（如 32×32 地块状态）压缩为 128B Base64 位图，建筑/英雄/配方统一按字符串 ID 存储，免疫数组重排。
+- **离线挂机结算上限**：恢复存档时按真实 UTC 时间差推进离线收益（建议设上限如 12 小时 / `43200s`），并将负向倒计时（如尸潮袭击）设为离线暂停防偷家。
+- **CloudBase 接口实操踩坑**：
+  - 建集合（`tcb:CreateTable`）须显式指定 `PermissionInfo: { AclTag: "ADMINONLY" }` + 绑定 `db.InstanceId`；
+  - 建云函数（`scf:CreateFunction`）在 CloudBase 命名空间带 `Stamp: "MINI_QCBASE"`；
+  - 绑定 HTTP 网关（`tcb:CreateCloudBaseGWAPI`）必须设 `AuthSwitch: 2` 且 **`PathTransmission: 1`**（否则 `/xxx-api/health` 等子路径无法透传至云函数路由）；
+  - 微信 AppSecret 与 JWT Secret 严禁进入客户端或仓库，仅驻留云函数服务端环境变量。

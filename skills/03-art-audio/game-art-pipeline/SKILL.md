@@ -1,11 +1,13 @@
 ---
 name: game-art-pipeline
 description: >-
-  End-to-end game art asset pipeline: design prompts, generate images with
-  Vertex AI (vertex-media), split grids, remove backgrounds, crop/trim, and
-  deliver final assets. Use when the user asks to generate game art, character
-  sprites, item icons, UI assets, map/prop sheets, iso deco art, or batch image
-  asset production for games.
+  End-to-end game art asset pipeline and 2D/2.5D visual polish methodology:
+  design prompts, unify art style and cool-ground vs warm-foreground color
+  layering, generate images with Vertex AI (vertex-media), split grids, remove
+  backgrounds, crop/trim, and deliver final assets. Use when the user asks to
+  generate game art, character sprites, item icons, UI assets, map/prop sheets,
+  iso deco art, fix muddy/flat game visuals or ground-foreground contrast, or
+  batch image asset production for games.
 ---
 
 # Game Art Pipeline（端到端游戏美术资产管线）
@@ -33,6 +35,7 @@ description: >-
 动手前先读：
 
 - [references/prompt-hard-rules.md](references/prompt-hard-rules.md) — 禁否定句、实物色、参考图防主体污染
+- [references/visual-hierarchy-and-color-layering.md](references/visual-hierarchy-and-color-layering.md) — 画面质感统一、地面低饱和调冷与前景暖色分层、R/G 双通道遮罩与 Shader 配方
 - [references/sprite-sheet-qc.md](references/sprite-sheet-qc.md) — 精灵表网格/锚定/scale_profile
 - [references/map-layered-pipeline.md](references/map-layered-pipeline.md) — 可玩分层地图合同
 - [references/iso-deco-room-art.md](references/iso-deco-room-art.md) — 等距房壳与家具

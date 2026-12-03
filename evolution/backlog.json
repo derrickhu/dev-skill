@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "updated_at": "2026-12-03",
-  "note": "v1.3.0 已上线 colab-gpu-studio（视频 + 2D 拆层）；EV-006 持续追踪 See-Through 拆件绑骨与 UniRig 3D 绑骨验证演进",
+  "note": "v1.4.0 回流 mori-rosa 画面冷暖分层、UI/TMP 精修、Unity MCP 验收（EV-003 已关闭）、多轨音频、Unity 云存档与软著一体化规范",
   "items": [
     {
       "id": "EV-001",
@@ -24,11 +24,13 @@
     {
       "id": "EV-003",
       "priority": "P2",
-      "status": "open",
+      "status": "done",
       "target_layer": "02-engine",
       "title": "接入 Unity MCP（McpAutoConnect）自动化场景检查与截图验收流程",
       "trigger_reason": "game2D_cat 已出现 McpAutoConnect.cs，可将 Unity MCP 交互规范沉淀入 unity-tuanjie",
-      "proposed_skill": "unity-tuanjie"
+      "proposed_skill": "unity-tuanjie",
+      "resolved_in": "v1.4.0",
+      "resolution_note": "基于 mori-rosa 实机验收沉淀 references/unity-mcp-verification.md（Play Mode、Console 零错、双分辨率截图六项质检及微信认证标识规范）"
     },
     {
       "id": "EV-004",

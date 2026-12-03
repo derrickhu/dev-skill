@@ -53,4 +53,4 @@ python3 scripts/skillctl.py eval-plan <skill-id>   # 生成 With-Skill vs Baseli
 ## 4. 生命周期与上下文预算控制
 
 - `draft`（未同步 Cursor）→ 通过 `doctor` + 至少 1 次实战验证 → `active`（`cursor_sync: true`）→ 被替代后迁入 `skills/99-archive/`（`deprecated`，`cursor_sync: false`）。
-- 保持顶层活跃同步 Skill **≤ 28 个**；同类细节优先下沉到对应 Skill 的 `references/` 目录，或通过 `sync --profile unity|pixi|core` 按当前主力栈挂载，避免撑爆 Cursor 描述预算。
+- **不死守顶层活跃 Skill 固定数量上限，重在防重复膨胀**：新增经验优先评估是否能扩充或下沉到既有 Skill 的 `references/`；确有独立领域、独立工作流与触发边界时可直接新增顶层 Skill，并按需通过 `sync --profile unity|pixi|core` 控上下文挂载。

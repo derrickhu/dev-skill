@@ -34,11 +34,11 @@ description: >-
 | 数值公式、经济循环、养成曲线、自动化仿真 | `game-balance-economy` |
 | 手机竖屏 9:16 视口标准、双相机 Pillarbox、居中 Phone 容器、防横屏遮挡 | `portrait-minigame-standard` |
 | 2D 纸娃娃实时热换装骨骼、2-Bone IK 四肢屈伸、Foot-Lock 零滑步步态、爆发挥砍 | `paperdoll-2d-ik-rig` |
-| 竖屏安全区、小游戏胶囊避让、uGUI/Pixi UI 规范、参考 UI 拆解 | `minigame-ui-ux` |
+| 竖屏安全区、小游戏胶囊避让、uGUI/Pixi UI 规范、商业漫画 UI/TMP 字体精修、参考 UI 拆解 | `minigame-ui-ux` |
 | 打击感、顿帧、震屏、受击反馈、对象池缓动 | `gameplay-feel-juice` |
 | 生图、生 BGM、生视频、TTS 配音 | `vertex-media` |
 | Colab GPU 远端部署、MiniMax-H3 音画视频、See-Through 拆层 PSD、BiRefNet / LivePortrait / Qwen-Image-Layered / UniRig | `colab-gpu-studio` |
-| 宫格出图、切图、抠图、裁边；精灵表/分层地图/等距装修参考 | `game-art-pipeline` + `remove-background` |
+| 宫格出图、切图、抠图、裁边；画面质感统一与冷暖分层、精灵表/分层地图/等距装修参考 | `game-art-pipeline` + `remove-background` |
 | 角色逐帧走路/飞行动画、展示台队列 | `game-anim-pipeline` |
 | 短音效（点击/受击/技能/拾取） | `game-sfx-gen` |
 | Pixi 微信/鸿蒙真机、点不了、Loading、新手指引 | `pixijs-ts-minigame`（读其 `references/`） |
@@ -57,7 +57,7 @@ description: >-
 
 1. **红线层优先**：`dev-skill/rules/*.mdc` 始终生效。
 2. **组合顺序**：先规划/排错纪律（如需）→ 引擎（互斥选 1）→ 领域/美术/平台（按需叠加）→ 质检验收。
-3. **上下文预算**：若后续总 Skill 超过 28 个，优先用 `references/` 下沉细分知识，或用 `skillctl.py sync --profile unity|pixi|core` 按当前主力栈精准挂载。
+3. **上下文防膨胀原则**：不死守固定数量上限；同类细分知识优先合并或下沉到既有 Skill 的 `references/` 防止重复膨胀，确属独立领域时可直接新增顶层 Skill，并可通过 `skillctl.py sync --profile unity|pixi|core` 按当前主力栈精准挂载。
 4. **命令行验证路由**：
 
 ```bash

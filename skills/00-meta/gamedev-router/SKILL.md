@@ -37,6 +37,7 @@ description: >-
 | 竖屏安全区、小游戏胶囊避让、uGUI/Pixi UI 规范、参考 UI 拆解 | `minigame-ui-ux` |
 | 打击感、顿帧、震屏、受击反馈、对象池缓动 | `gameplay-feel-juice` |
 | 生图、生 BGM、生视频、TTS 配音 | `vertex-media` |
+| Colab GPU 远端部署、MiniMax-H3 音画视频、See-Through 拆层 PSD、BiRefNet / LivePortrait / Qwen-Image-Layered / UniRig | `colab-gpu-studio` |
 | 宫格出图、切图、抠图、裁边；精灵表/分层地图/等距装修参考 | `game-art-pipeline` + `remove-background` |
 | 角色逐帧走路/飞行动画、展示台队列 | `game-anim-pipeline` |
 | 短音效（点击/受击/技能/拾取） | `game-sfx-gen` |

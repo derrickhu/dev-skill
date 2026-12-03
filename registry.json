@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-02 00:00:18",
+  "generated_at": "2026-12-03 21:56:31",
   "stats": {
-    "total_skills": 30,
-    "active_skills": 29,
-    "cursor_synced_skills": 29,
+    "total_skills": 31,
+    "active_skills": 30,
+    "cursor_synced_skills": 30,
     "archived_skills": 1,
     "global_rules": 4,
-    "relation_edges": 83
+    "relation_edges": 89
   },
   "layers": {
     "00-meta": [
@@ -31,6 +31,7 @@
       "unity-tuanjie"
     ],
     "03-art-audio": [
+      "colab-gpu-studio",
       "game-anim-pipeline",
       "game-art-pipeline",
       "game-sfx-gen",
@@ -90,7 +91,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/00-meta/gamedev-router",
-      "md_lines": 64,
+      "md_lines": 65,
       "scripts": [],
       "relations": {
         "related": [
@@ -769,6 +770,61 @@
       "last_audited": "2026-12-01"
     },
     {
+      "id": "colab-gpu-studio",
+      "layer": "03-art-audio",
+      "category": "art-audio",
+      "kind": "studio_workflow",
+      "lifecycle": "active",
+      "version": "1.0.0",
+      "summary": "基于 Google Colab GPU（A100/L4/T4）部署远程开源音画视频生成（MiniMax-H3）与 2D 美术拆层/抠图/微动效（See-Through/BiRefNet/LivePortrait/Qwen-Image-Layered）工作站",
+      "description": "Deploy and operate remote open-source GPU AI workstations on Google Colab (A100/L4/T4) for game video generation (MiniMax-H3 ref2va/fl2va audio+video) and 2D art decomposition/matting/motion (See-Through PSD layering, BiRefNet matting, LivePortrait micro-motion, Qwen-Image-Layered). Use when deploying or calling Colab GPU models, troubleshooting Colab OOM/Python 3.13/T4 SDPA issues, running MiniMax-H3 video batches, decomposing character/scene sprites into PSD layers for skeletal rigging, or extending Colab pipelines to new open-source models such as UniRig.",
+      "keywords": [
+        "colab",
+        "minimax-h3",
+        "海螺",
+        "seethrough",
+        "see-through",
+        "拆层",
+        "psd",
+        "birefnet",
+        "liveportrait",
+        "qwen-image-layered",
+        "cloudflared",
+        "音画同出",
+        "拆件绑骨",
+        "unirig",
+        "远端gpu"
+      ],
+      "engines": [
+        "any"
+      ],
+      "platforms": [
+        "any"
+      ],
+      "cursor_sync": true,
+      "path": "skills/03-art-audio/colab-gpu-studio",
+      "md_lines": 91,
+      "scripts": [
+        "h3_video.py",
+        "studio_2d.py"
+      ],
+      "relations": {
+        "related": [
+          "vertex-media",
+          "game-art-pipeline",
+          "game-anim-pipeline",
+          "remove-background"
+        ]
+      },
+      "grounding": {
+        "truth_sources": [
+          "~/.config/minimax_h3/endpoint.json",
+          "~/.config/studio_2d/endpoint.json"
+        ]
+      },
+      "last_audited": "2026-12-03"
+    },
+    {
       "id": "game-anim-pipeline",
       "layer": "03-art-audio",
       "category": "art-audio",
@@ -803,7 +859,8 @@
           "remove-background"
         ],
         "related": [
-          "minigame-cdn-subpkg"
+          "minigame-cdn-subpkg",
+          "colab-gpu-studio"
         ]
       },
       "grounding": {
@@ -1004,7 +1061,8 @@
         ],
         "related": [
           "game-art-pipeline",
-          "game-sfx-gen"
+          "game-sfx-gen",
+          "colab-gpu-studio"
         ]
       },
       "grounding": {
@@ -1748,6 +1806,26 @@
       "to": "game-qa-verification"
     },
     {
+      "from": "colab-gpu-studio",
+      "type": "related",
+      "to": "vertex-media"
+    },
+    {
+      "from": "colab-gpu-studio",
+      "type": "related",
+      "to": "game-art-pipeline"
+    },
+    {
+      "from": "colab-gpu-studio",
+      "type": "related",
+      "to": "game-anim-pipeline"
+    },
+    {
+      "from": "colab-gpu-studio",
+      "type": "related",
+      "to": "remove-background"
+    },
+    {
       "from": "game-anim-pipeline",
       "type": "depends_on",
       "to": "remove-background"
@@ -1756,6 +1834,11 @@
       "from": "game-anim-pipeline",
       "type": "related",
       "to": "minigame-cdn-subpkg"
+    },
+    {
+      "from": "game-anim-pipeline",
+      "type": "related",
+      "to": "colab-gpu-studio"
     },
     {
       "from": "game-art-pipeline",
@@ -1796,6 +1879,11 @@
       "from": "vertex-media",
       "type": "related",
       "to": "game-sfx-gen"
+    },
+    {
+      "from": "vertex-media",
+      "type": "related",
+      "to": "colab-gpu-studio"
     },
     {
       "from": "vertex-media",

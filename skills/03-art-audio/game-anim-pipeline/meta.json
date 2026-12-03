@@ -29,7 +29,8 @@
       "remove-background"
     ],
     "related": [
-      "minigame-cdn-subpkg"
+      "minigame-cdn-subpkg",
+      "colab-gpu-studio"
     ]
   },
   "grounding": {

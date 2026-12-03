@@ -32,7 +32,8 @@
     ],
     "related": [
       "game-art-pipeline",
-      "game-sfx-gen"
+      "game-sfx-gen",
+      "colab-gpu-studio"
     ]
   },
   "grounding": {

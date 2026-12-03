@@ -1,6 +1,6 @@
 # dev-skill — 游戏研发统一 Skill 体系
 
-面向 `dk_proj` 多引擎、多平台游戏研发的**分层、分目录、可自迭代演化** Cursor Agent Skill 统一管理仓库（当前 **v1.2.0**）。
+面向 `dk_proj` 多引擎、多平台游戏研发的**分层、分目录、可自迭代演化** Cursor Agent Skill 统一管理仓库（当前 **v1.3.0**）。
 
 ## 1. 设计依据（融合 2026 业界顶级标杆与本团队实践）
 
@@ -12,7 +12,7 @@
 4. **原型快验与品质底线**（融合 `Unity-Technologies/skills` 的 `craft-game-floors`）：`game-prototype-floors` 管住从单问题白盒原型到 F1–F6 运行包 Done Gate 的逐层门槛。
 5. **真评测与自迭代闭环**（融合 Anthropic `skill-creator` 2.0 + `skill-graph`）：区分 `capability_uplift` 与 `studio_workflow`；支持静态 `lint`、漂移拦截、路由回归、`eval-plan` A/B 盲测打分卡与 `capture` 一键踩坑入池。
 
-## 2. 分层目录地图（28 个 Skill：27 活跃 + 1 归档；4 条 Rules）
+## 2. 分层目录地图（29 个 Skill：28 活跃 + 1 归档；4 条 Rules）
 
 ```text
 dev-skill/
@@ -33,8 +33,9 @@ dev-skill/
 │   │   ├── pixijs-ts-minigame/             # PixiJS + TS + Vite 架构、解耦与 Vitest
 │   │   ├── minigame-ui-ux/                 # 竖屏安全区、胶囊避让、uGUI/Pixi UI 规范
 │   │   └── gameplay-feel-juice/            # 顿帧、震屏、闪白、挤压拉伸与音画协同
-│   ├── 03-art-audio/                       # L3 美术、动画与音频管线（5）
+│   ├── 03-art-audio/                       # L3 美术、动画与音频管线（6）
 │   │   ├── vertex-media/
+│   │   ├── colab-gpu-studio/               # Colab 远端算力（MiniMax-H3 视频 + See-Through/BiRefNet/LivePortrait/Qwen 拆层）
 │   │   ├── game-art-pipeline/
 │   │   ├── game-anim-pipeline/
 │   │   ├── remove-background/

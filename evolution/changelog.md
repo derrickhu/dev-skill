@@ -1,5 +1,18 @@
 # Skill 研发体系演进日志
 
+## 2026-12-03 — v1.3.0 新增 Colab 远端 GPU 工作站 Skill（视频生成 + 2D 拆层/抠图/微动效）
+
+从 `game2D_duanju` 真实部署与美术实机验收实战中抽象出跨项目可复用技能 **`03-art-audio/colab-gpu-studio`**：
+
+- **双 Notebook + 双零依赖本机 CLI 资产入库**：
+  - `notebooks/colab_minimax_h3.ipynb` + `scripts/h3_video.py`：MiniMax-H3（海螺 3.0）音画同出视频远端服务，固化 40G A100 + 83.5G RAM 防 OOM 混量化配方（Qwen3-VL NF4 GPU + Transformer INT8 CPU `block_level` + `use_stream=False` + `reference_image_short_edge=1024`）及 25 分钟空闲自动释放看门狗。
+  - `notebooks/colab_2d_studio.ipynb` + `scripts/studio_2d.py`：See-Through / BiRefNet / LivePortrait / Qwen-Image-Layered 四合一 2D 工作站，固化 Python 3.13 下 `uv` 3.12/3.10 隔离环境、`MPLBACKEND=Agg`、`-e ./common` 目录修复、BiRefNet Drive 损坏缓存自动恢复及 T4 (`sm_75`) `fp16` MemEfficient SDPA 补丁。
+- **三份实战深度参考（`references/`）**：
+  - `colab-ops-playbook.md`（Colab GPU 选型、隧道/异步队列契约、新模型扩展范式）；
+  - `video-minimax-h3.md`（帧对齐、Audio-Gate `-26.5dB` 自动换 Seed 重试、RMS 字幕自动对齐、画风一致性）；
+  - `art2d-studio-engines.md`（6 类部署报错根因修复，及关键实机复盘：风格化 2D 立绘慎用 LivePortrait + SimplePlane、非统一姿势立绘不可硬切纸娃娃、坚持「1 角色真机验收后再批量铺开」）。
+- **同步演进台账**：更新 `gamedev-router` 意图表、关系图边及 `evolution/backlog.json`（登记 `EV-006` 持续验证 See-Through 拆件绑骨与 UniRig 3D 自动绑骨）。
+
 ## 2026-12-01 — v1.3.0 沉淀竖屏视口标准与 2D 纸娃娃 IK 骨骼动作体系
 
 - **新增 `02-engine/portrait-minigame-standard`**：沉淀 9:16 / 1080×1920 竖屏标准底座（双相机清屏 + Pillarbox + 居中 `Phone` 容器 + 三分辨率实机验收）。

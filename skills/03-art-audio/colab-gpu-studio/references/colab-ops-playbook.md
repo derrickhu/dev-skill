@@ -58,8 +58,10 @@
    - **标准解**：权重加载捕获 `SafetensorError` 后自动 `shutil.rmtree` 对应模型缓存目录并用 `force_download=True` 重拉。
 4. **单卡多模型互斥卸载**：
    - 宿主进程常驻小模型（如 BiRefNet 2.5GB）时，调度子进程大模型（See-Through / LivePortrait / Qwen）前必须先 `MODEL.to("cpu"); torch.cuda.empty_cache()`。
-5. **本机代理访问 `trycloudflare.com`**：
+5. **本机代理访问隧道域名**：
    - 本机网络直连 Cloudflare 隧道偶发超时或 524 时，统一走本机 Clash 端口 `HTTPS_PROXY=http://127.0.0.1:7897`。
+6. **Cloudflare Quick Tunnel `429: Tunnelstore request failed` 限流 & 重复运行端口冲突**：
+   - Colab 共享出口 IP 偶发触发 `trycloudflare.com` 429 限流；Notebook 已内置 `cloudflared` 自动重试 + 无缝降级到 `ssh -R 80:127.0.0.1:<PORT> nokey@localhost.run`（产出 `https://*.lhr.life`，零账号零安装），并自动递增检测空闲端口防止同内核重跑 Step 3 导致旧 `uvicorn` 占用端口返回 `401 Invalid token`。
 
 ---
 

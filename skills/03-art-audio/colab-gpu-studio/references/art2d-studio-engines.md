@@ -14,7 +14,7 @@
 | **4** | BiRefNet 推理报 `Input type (float) and bias type (c10::Half) should be the same` | BiRefNet 权重在部分版本下为 fp16/bf16，而 `ToTensor()` 默认输出 fp32 | 输入张量显式对齐模型 dtype：`.to("cuda", dtype=next(BIREFNET_MODEL.parameters()).dtype)` |
 | **5** | BiRefNet 加载报 `SafetensorError: Error while deserializing header: header too large` | 上次 Colab 断连时 Google Drive FUSE 缓存的 `model.safetensors` 写入不完整 | 捕获 `SafetensorError` 自动 `shutil.rmtree` Drive 对应缓存目录并 `force_download=True` 重拉 |
 | **6** | **T4 (`sm_75`) 跑 See-Through 无论输入分辨率大小均报 `CUDA out of memory. Tried to allocate 19.84 GiB`** | See-Through 内部固定高分辨率 ~20 层 3D 注意力；T4 不支持 `bf16` FlashAttention-2 / MemEfficient SDPA，退化为 $O(N^2)$ Math 注意力 | 当 `cc_major < 8`（T4）时自动注入轻量 SDPA 包装器：长序列 `bf16/fp32` 临时转 `fp16` 走 Cutlass `mem_efficient_sdp`（显存从 19.84GB 降至 <0.5GB）再转回原 dtype，同时叠加 `--resolution 1024 --group_offload` |
-| **7** | **L4 (`22GB VRAM`, `53GB RAM`) 跑标准 `inference_psd.py` 默认 1280 分辨率在 `marigold 4/4` 结束后 `HTTP 530`；切换 `inference_psd_quantized.py` 又在 Colab CUDA 13.0 下报 `bitsandbytes: CUBLAS_STATUS_NOT_INITIALIZED`** | 1280 默认分辨率下 23 层 PSD 合成撑爆 53GB RAM；而 `bitsandbytes 4-bit` 在 Colab CUDA 13.0 + PyTorch 2.8 cu128 存在 `cublasCreate` 兼容性 Bug | **避开 `bitsandbytes` 改用纯 PyTorch `bf16`**：L4（22GB VRAM）跑标准 `inference_psd.py --resolution 1024`（省 36% 内存且全留 GPU 不挤占 CPU RAM）+ 运行前释放 `BIREFNET_MODEL`（再省 3GB RAM）；T4（`<18GB`）优先用纯 bf16 的 `inference_psd_blockswap.py --resolution 1024` + `fp16` SDPA 包装器 |
+| **7** | **L4 (`22GB VRAM`, `53GB RAM`) 跑 See-Through 在 `marigold 4/4` 结束后 `HTTP 530`；或切 `inference_psd_quantized.py` 报 `bitsandbytes: CUBLAS_STATUS_NOT_INITIALIZED`** | 真正导致 L4 崩溃的**不是 See-Through 本身**（已实证 `[ST] psd saved to .../input_rgb.psd` 100% 完成！），而是后续在 Colab 宿主进程里用 `psd-tools` 解包 23 层大图触发内存峰刺重启内核；且 `bitsandbytes 4-bit` 在 Colab CUDA 13.0 下存在 cuBLAS 兼容 Bug；另 `st_out/` 会同时产出 `input_rgb.psd` 与 `input_rgb_depth.psd`，按修改时间易误选 `_depth.psd` | ① L4 直接用纯 PyTorch `bf16` 的 `inference_psd.py --resolution 1024`（3.2–3.8s/it，全程仅约 11 分钟）；② Colab **严禁在远端解包 PSD**，过滤排除 `*_depth.psd` 后直接回传原始彩色 `.psd`（~5MB），由本机 `studio_2d.py` 1 秒完成 `psd-tools` 解包与预览图生成；③ 节流 `tqdm` 日志防浏览器刷屏卡顿 |
 
 ---
 
@@ -41,14 +41,16 @@
 
 ---
 
-## 3. 下一步演进路线：See-Through 自动拆件 → 真·骨骼绑定
+## 3. 实测验证结果与演进路线：See-Through 自动拆件 → 真·骨骼绑定
 
-相比「整图网格形变」和「LivePortrait 贴脸」，2D 游戏立绘真正能做到高质感动作（抬手、转头、头发分层次飘动、服装部件自然随动）的正道是**多图层拆件 + 层级骨骼**：
+已在 `game2D_duanju` 女主 `v10_suwan_tee.png` 上跑通完整 See-Through 拆层并完成 4 姿态旋转绑骨实测（`1024×1024` 16 层彩色 PSD，`5.03 MB`）：
 
-1. **Step 1（待验证）**：用 `See-Through`（优先 L4 24GB，或 T4 + `fp16` SDPA 补丁）对 1 张代表立绘跑出带遮挡补全的 `.psd` + `layers/*.png` + `layers.json`。
-   - **关键预检指标**：看 `preview_grid.jpg` 确认以下部件是否干净分离且遮挡区补全无重影：
-     - `后发` / `躯干` / `左臂` / `右臂` / `头与脸` / `前发` / `裙摆或外套` / `配饰`。
-2. **Step 2（按拆层质量分流）**：
-   - 若拆层干净度 ≥ 85%：直接导入 **Spine / Live2D**（或 PixiJS 层级容器枢轴骨架 `LayeredLiveActor`）做单角色真机 Demo 验证；
-   - 若仅头/发/衣分离良好、手臂与衣袖黏连：仅绑定**头部+前后发丝+披风/配饰**的优雅微动，保持躯干手臂原画零变形。
+1. **拆件质量实证（超出预期，达到准 Live2D 拆件水准）**：
+   - 自动拆出 16 个语义部件并完成遮挡补全：`back hair`、`footwear`、`handwear`（双臂+短袖，按中心 X 一刀拆分左右臂）、`legwear`（牛仔裤+光脚）、`neck`（完整圆柱颈部承托）、`topwear`（无臂上衣+围裙，**背后被长发与双臂遮挡的区域 100% 无孔补全**）、`ears`、`face`（纯净无五官底脸）、`nose`、`mouth`、`headwear`（星形发夹）、`front hair`（独立垂肩长刘海）、`eyebrow`、`eyelash`、`eyewhite`、`irides`（完整 3 层眼部结构）。
+   - **实测旋转验证**：肩部外摆手臂 `-26°/+14°`、头部歪头 `±6.5°`、前后发分层甩动、眼球独立平移时，**上衣、围裙、颈部零破洞、零双层重影**。
+2. **必须处理的 3 个小瑕疵与落地配方（混合高精绑骨法）**：
+   - **Z 序修正**：Marigold 偶发把 `footwear` 排在 `legwear` 下方导致露脚趾，导入引擎/Spine 时强制将 `footwear` 置顶于 `legwear` 之上即可。
+   - **脸部高清保真（核心技巧）**：全身跑 `--resolution 1024` 时面部仅占约 `76×93px` 会比 `1335px` 原画略柔和，且细耳环易丢失。**最佳实践**：躯干/双臂/前后发/衣裙/鞋直接用 See-Through 遮挡补全层，**头部人脸底图与五官优先叠加原画 1335px 高清裁剪（或单独再跑一次半身特写 See-Through）**，即可兼得「100% 原画精致颜 + 100% 无破洞骨骼动作」！
+   - **领口接缝修边**：`topwear` 上缘偶带一小块肤色羽化阴影，导入 Spine/Live2D 前把 `topwear` 领口内侧肤色像素抠透并让 `neck` 层垫底即可完全隐形。
+   - **肘部弯曲动作**：`handwear` 默认整臂一体，要做挥手/叉腰/端盘等大动作，将此 16 层 PSD 直接拖入 **Spine 2D / Live2D Cubism** 给双臂建 2 节网格权重（约 5 分钟），比在 PixiJS 里手写纯刚体旋转自然一个量级。
 3. **3D 游戏并行路线（待演进）**：对于 Unity 3D 角色模型，后续可在同体系下扩展 **`UniRig`**（Colab L4/A100 自动生成骨骼与蒙皮权重导出 FBX/GLB），统一沉淀到本技能 `notebooks/` 与 `references/`。

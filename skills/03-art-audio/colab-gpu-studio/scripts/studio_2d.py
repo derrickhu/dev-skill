@@ -26,7 +26,9 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -120,6 +122,86 @@ def b64_file(p: str) -> tuple[str, str]:
     return path.suffix.lower() or ".png", base64.b64encode(path.read_bytes()).decode("ascii")
 
 
+def unpack_local_psd(psd_path: Path, out_dir: Path) -> None:
+    """在本机用 psd-tools 解包 Colab 回传的原始 .psd，输出 layers/*.png、layers.json 与棋盘格预览图（零 Colab RAM 风险）。"""
+    try:
+        from PIL import Image, ImageDraw
+        from psd_tools import PSDImage
+    except ImportError:
+        print(f"提示：已保存原始 PSD -> {psd_path}（若需自动拆 PNG，请在本机安装 pip install psd-tools pillow）")
+        return
+
+    psd = PSDImage.open(str(psd_path))
+    layers_dir = out_dir / "layers"
+    layers_dir.mkdir(parents=True, exist_ok=True)
+    flat_layers = []
+
+    def walk(node, prefix=""):
+        for child in node:
+            if child.is_group():
+                walk(child, prefix=f"{prefix}{child.name}/" if child.name else prefix)
+            else:
+                flat_layers.append((f"{prefix}{child.name}", child))
+
+    walk(psd)
+    meta = []
+    saved = []
+    for idx, (full_name, layer) in enumerate(flat_layers):
+        rgba = layer.composite()
+        if rgba is None or rgba.width == 0 or rgba.height == 0:
+            continue
+        rgba = rgba.convert("RGBA")
+        bbox = rgba.getbbox()
+        if bbox is None:
+            continue
+        sname = re.sub(r"[^0-9A-Za-z_\-\u4e00-\u9fff]+", "_", (full_name or "").strip()).strip("_") or f"layer_{idx:02d}"
+        fname = f"{idx:02d}_{sname}.png"
+        cropped = rgba.crop(bbox)
+        left, top = int(layer.left + bbox[0]), int(layer.top + bbox[1])
+        cropped.save(layers_dir / fname, "PNG")
+        info = {
+            "index": idx,
+            "name": full_name or sname,
+            "file": f"layers/{fname}",
+            "left": left,
+            "top": top,
+            "width": int(cropped.width),
+            "height": int(cropped.height),
+            "canvas_width": int(psd.width),
+            "canvas_height": int(psd.height),
+            "visible": bool(layer.visible),
+            "opacity": int(layer.opacity),
+        }
+        meta.append(info)
+        saved.append((info, cropped))
+
+    (out_dir / "layers.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    if saved:
+        cols = min(5, max(1, math.ceil(math.sqrt(len(saved)))))
+        rows = math.ceil(len(saved) / cols)
+        cw, ch = 280, 360
+        grid = Image.new("RGB", (cols * cw, rows * ch), (32, 35, 44))
+        draw = ImageDraw.Draw(grid)
+        tile = Image.new("RGBA", (cw - 14, ch - 40), (112, 116, 126, 255))
+        td = ImageDraw.Draw(tile)
+        for yy in range(0, tile.height, 16):
+            for xx in range(0, tile.width, 16):
+                if ((xx // 16) + (yy // 16)) % 2 == 0:
+                    td.rectangle([xx, yy, xx + 15, yy + 15], fill=(134, 138, 148, 255))
+        for i, (info, im) in enumerate(saved):
+            cell = tile.copy()
+            sc = min((cell.width - 10) / max(1, im.width), (cell.height - 10) / max(1, im.height))
+            nw, nh = max(1, round(im.width * sc)), max(1, round(im.height * sc))
+            cell.alpha_composite(im.resize((nw, nh), Image.Resampling.LANCZOS), ((cell.width - nw) // 2, (cell.height - nh) // 2))
+            ox, oy = (i % cols) * cw + 7, (i // cols) * ch + 7
+            grid.paste(cell.convert("RGB"), (ox, oy))
+            draw.text((ox + 2, oy + cell.height + 4), f"#{info['index']:02d} {info['name']}"[:32], fill=(255, 232, 175))
+        grid.save(out_dir / "preview_grid.jpg", "JPEG", quality=92)
+    print(f"本机已解包 PSD（{psd.width}x{psd.height}），共 {len(meta)} 个图层 -> {out_dir}")
+    for ly in meta:
+        print(f"  [{ly['index']:02d}] {ly['name']} ({ly['width']}x{ly['height']} @ {ly['left']},{ly['top']})")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="调用 Colab 2D 美术拆层与微动效工作站")
     ap.add_argument("--endpoint", help="Colab trycloudflare 地址")
@@ -206,9 +288,12 @@ def main() -> int:
         if args.output_dir:
             out_dir = Path(args.output_dir).expanduser().resolve()
             out_dir.mkdir(parents=True, exist_ok=True)
-            archive = out_dir / f"result_{jid}{out_ext}"
+            archive = out_dir / (f"result_{jid}{out_ext}" if out_ext != ".psd" else "result.psd")
             nbytes = download_file(f"{endpoint}/v1/jobs/{jid}/result", token, archive)
             print(f"下载完成: {archive} ({nbytes / 1024:.1f} KB, 远端耗时 {status.get('elapsed_sec')}s)")
+            if out_ext == ".psd":
+                unpack_local_psd(archive, out_dir)
+                return 0
             if out_ext == ".zip":
                 with zipfile.ZipFile(archive, "r") as zf:
                     zf.extractall(out_dir)

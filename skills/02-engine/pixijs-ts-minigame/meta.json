@@ -4,8 +4,8 @@
   "category": "engine",
   "kind": "studio_workflow",
   "lifecycle": "active",
-  "version": "1.1.0",
-  "summary": "PixiJS + TS + Vite 架构解耦、微信/鸿蒙真机运行时、新手指引与 Vitest 验证",
+  "version": "1.2.0",
+  "summary": "PixiJS + TS + Vite 架构解耦、微信/鸿蒙真机运行时、性能缓存防坑、新手指引与 Vitest 验证",
   "keywords": [
     "pixi",
     "pixijs",
@@ -54,6 +54,6 @@
       "build-after-change.mdc"
     ]
   },
-  "last_audited": "2026-12-01",
+  "last_audited": "2026-12-04",
   "owner": "dk-studio"
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-03 21:57:25",
+  "generated_at": "2026-12-04 19:06:02",
   "stats": {
     "total_skills": 31,
     "active_skills": 30,
@@ -603,8 +603,8 @@
       "category": "engine",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.1.0",
-      "summary": "PixiJS + TS + Vite 架构解耦、微信/鸿蒙真机运行时、新手指引与 Vitest 验证",
+      "version": "1.2.0",
+      "summary": "PixiJS + TS + Vite 架构解耦、微信/鸿蒙真机运行时、性能缓存防坑、新手指引与 Vitest 验证",
       "description": "Develop, refactor, test, and build PixiJS + TypeScript + Vite minigame projects (such as xiaochu2, game2D_huahua, code_1, caizhu-rosa, jiancai-rosa, srpg-rosa). Use when writing PixiJS scenes/UI/battle code, WeChat/HarmonyOS runtime fixes, tutorial overlays, module decoupling, TypeScript types, or Vite/Vitest builds.",
       "keywords": [
         "pixi",
@@ -657,7 +657,7 @@
           "build-after-change.mdc"
         ]
       },
-      "last_audited": "2026-12-01"
+      "last_audited": "2026-12-04"
     },
     {
       "id": "portrait-minigame-standard",
@@ -724,8 +724,8 @@
       "category": "engine",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.2.0",
-      "summary": "团结/Unity 2022.3 C#、ArtCdn、无头编检、Unity MCP Play Mode 截图验收与微信认证标识规范",
+      "version": "1.3.0",
+      "summary": "团结/Unity 2022.3 C#、ArtCdn、踩坑速查、无头编检、Unity MCP Play Mode 截图验收与微信认证标识规范",
       "description": "Develop, structure, compile-check, MCP-verify, and manage assets for Tuanjie/Unity 2022.3 LTS minigame projects (such as code_2, code_3, game2D_cat, black-rosa, mori-rosa, srpg-rosa). Use when writing Unity C# scripts, uGUI/Sprite code, ArtImporter rules, ArtCdn AssetBundles, Editor tools, WeChat project setup/bundle identifier changes, running Tuanjie batchmode checks, or running Unity MCP Play Mode screenshot verification.",
       "keywords": [
         "unity",
@@ -757,7 +757,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/02-engine/unity-tuanjie",
-      "md_lines": 41,
+      "md_lines": 42,
       "scripts": [],
       "relations": {
         "related": [
@@ -777,7 +777,7 @@
           "art-quality-over-package-size.mdc"
         ]
       },
-      "last_audited": "2026-12-03"
+      "last_audited": "2026-12-04"
     },
     {
       "id": "colab-gpu-studio",
@@ -1405,8 +1405,8 @@
       "category": "qa-ops",
       "kind": "capability_uplift",
       "lifecycle": "active",
-      "version": "1.0.0",
-      "summary": "小游戏启动耗时、掉帧、DrawCall 合批、图集、ASTC 显存与 GC 尖刺排查优化",
+      "version": "1.1.0",
+      "summary": "小游戏启动/过场提速、并发限流、常驻保活防闪、DrawCall 合批、ASTC 显存与 60FPS GC 调优",
       "description": "Diagnose and optimize minigame runtime performance and memory: startup time, FPS drops, DrawCall batching, sprite atlases, ASTC texture memory, WASM heap, and GC spikes. Use when a minigame lags, stutters, runs out of memory on mobile, or loads too slowly.",
       "keywords": [
         "性能优化",
@@ -1427,7 +1427,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/05-qa-ops/game-perf-memory",
-      "md_lines": 28,
+      "md_lines": 29,
       "scripts": [],
       "relations": {
         "verify_with": [
@@ -1443,7 +1443,7 @@
           "art-quality-over-package-size.mdc"
         ]
       },
-      "last_audited": "2026-12-01"
+      "last_audited": "2026-12-04"
     },
     {
       "id": "game-qa-verification",
@@ -1451,8 +1451,8 @@
       "category": "qa-ops",
       "kind": "studio_workflow",
       "lifecycle": "active",
-      "version": "1.1.0",
-      "summary": "改代码后强制构建、无头编检、逻辑单测、模拟器日志自查与调试文件清理闭环",
+      "version": "1.2.0",
+      "summary": "分引擎（Pixi/Unity）开发前防坑与交付前自测门禁、构建编译、单测、CDN 核对与调试文件清理闭环",
       "description": "Enforce verification-before-completion after any game code, asset, or config change: run project builds, TypeScript typecheck, Vitest/Unity tests, headless compile checks, and minigame simulator/log inspection, never claiming success without fresh command output. Use before reporting any game implementation task as complete.",
       "keywords": [
         "交付自检",
@@ -1463,7 +1463,10 @@
         "qa验收",
         "调试文件",
         "清理调试文件",
-        "编译检查"
+        "编译检查",
+        "自测清单",
+        "防坑清单",
+        "上线前检查"
       ],
       "engines": [
         "any"
@@ -1473,7 +1476,7 @@
       ],
       "cursor_sync": true,
       "path": "skills/05-qa-ops/game-qa-verification",
-      "md_lines": 37,
+      "md_lines": 44,
       "scripts": [],
       "relations": {
         "related": [
@@ -1490,7 +1493,7 @@
           "build-after-change.mdc"
         ]
       },
-      "last_audited": "2026-12-01"
+      "last_audited": "2026-12-04"
     },
     {
       "id": "systematic-debugging",

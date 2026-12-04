@@ -20,9 +20,10 @@ description: >-
 - **C# 与 `.meta` 纪律**：移动/重命名文件必须连带 `.meta` 一起操作，绝不手写重复 GUID。
 - **代码分层**：战斗核心逻辑尽量与 MonoBehaviour/uGUI 视图解耦，纯规则和公式可在 `Assets/Tests` 独立跑测。
 
-## 2. 微信接入、Unity MCP 验收与批处理
+## 2. 微信接入、避坑速查、Unity MCP 验收与批处理
 
 - 新工程 / 首次导出前读 [references/wechat-project-checklist.md](references/wechat-project-checklist.md)：`activeSubplatform: 1`、ugui、`WX.InitSDK`、symbols ignore、批处理必带 `-buildTarget WeixinMiniGame`、GUI 开着时导出走 `wechat-minigame-export` 影子目录（**绝不 kill GUI**）。
+- 开发前防坑与高频排错速查见 [references/pitfalls.md](references/pitfalls.md)（按编译导出 / GC 显存 / UI 与 TMP / 视觉音频活服分主题对照）。
 - 改功能/UI/美术后跑 **Unity MCP Play Mode 实机验收、双分辨率截图检查与微信包名认证标识修改**，见 [references/unity-mcp-verification.md](references/unity-mcp-verification.md)。
 
 ```bash

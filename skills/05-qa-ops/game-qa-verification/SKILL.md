@@ -20,17 +20,24 @@ description: >-
 | **团结 / Unity 工程**（`code_2`, `code_3`, `game2D_cat` 等） | 团结无头编检查 `error CS`；需出包走 `wechat-minigame-export`（影子目录，绝不关 GUI） | 改战斗/数值 → 跑工程内 Tests 或仿真脚本 |
 | **Python / Flask 工具**（`asset_manager`, `game_art_pipeline`, `dev-skill`） | 语法/CLI 检查 + 重载常驻服务 + 冒烟测试 | 涉及 UI → 浏览器实测交互与截图 |
 
-## 2. 交付前五步检查
+## 2. 分引擎开发前防坑 & 交付前自测清单（按当前工程互斥读取）
+
+除编译通过外，每次功能迭代**设计开工前**与**交付汇报前**必须按工程引擎对照执行对应清单：
+
+- **PixiJS / TS 工程**：读 [references/self-check-pixi.md](references/self-check-pixi.md)（60 FPS 热循环零深拷贝/零每帧 `Graphics.clear()`、新场景大图离场回收、常驻主场景与高频弹窗保活防闪兜底、过场最小首屏集、全局 CDN 并发限流 ≤6、复用容器防 `_parentID` 空指针、CDN `--dry-run` 核对）。
+- **团结 / Unity 工程**：读 [references/self-check-unity.md](references/self-check-unity.md)（0 编译错与零 Missing Script、`Update` 零高频 GC、ASTC 4x4 与换局卸载、Unity MCP Play Mode + 双分辨率实机截图 6 项视觉红线、认证包名四处对齐）。
+
+## 3. 交付前五步门禁
 
 ```
 - [ ] 1. 构建/编译在本轮最新改动之后重跑且 exit code 0（改动前跑的不算数）
-- [ ] 2. 核心逻辑改动已跑单测或冒烟验证；未通过则转 systematic-debugging 根因定位
-- [ ] 3. 微信小游戏如已编译进模拟器，跑 wechat-devtools-logs 核对时间戳与 boot-ok
+- [ ] 2. 已按当前引擎走完 self-check-pixi.md 或 self-check-unity.md 的高风险项核查；核心逻辑已跑单测或实机/MCP 验证
+- [ ] 3. 涉及发布包或增改远端资源时，已核对 CDN 增量同步（dry-run 新增/更新为 0）
 - [ ] 4. 排查用的临时调试文件（脚本、/tmp 抽帧等）已清理，不留垃圾在工程内
-- [ ] 5. 未经用户明确要求，绝不主动 git commit / push，也不上传线上 CDN
+- [ ] 5. 未经用户明确要求，绝不主动 git commit / push
 ```
 
-## 3. 汇报口径
+## 4. 汇报口径
 
 - 明确写出本轮实际跑了哪些命令和关键输出，不得含糊说“应该没问题”。
 - 涉及微信/多端出包时，同步汇报产物路径、包体大小、是否走 CDN 以及需上传 CDN 的目录。

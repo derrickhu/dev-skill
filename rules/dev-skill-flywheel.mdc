@@ -7,12 +7,16 @@ alwaysApply: true
 
 团队跨项目游戏研发经验统一沉淀于 `/Users/rosa/rosa_games/dev-skill`。所有游戏仓库遵循「**先查下限 → 探索上限 → 实证回流**」双向演化闭环。
 
-## 1. 新项目启动 / 核心模块开工：参考而非教条
+## 1. 新项目启动 / 功能迭代开工前（防坑闸门：先查下限，再探上限）
 
-1. 开工或出方案前，先查 `/Users/rosa/rosa_games/dev-skill`（`registry.json` / `gamedev-router` 及对应 Skill 的 `references/`），把历史验证过的避坑红线与实测参数作为**起点基线**，不重复交学费。
-2. **禁止盲从旧 Skill**：既有经验只保下限、不锁上限。每个新项目或重大改版都要结合最新模型能力、引擎特性与更高品质目标，主动探索更先进的美术管线、渲染分层、架构或工具链做法。
+1. 开工或出方案前，先按工程指纹识别引擎（`package.json` 含 `pixi.js` → `pixijs-ts-minigame`；`ProjectSettings/ProjectVersion.txt` 存在 → `unity-tuanjie`），**必须查阅**对应引擎 Skill 的 `references/pitfalls.md` 及 `game-perf-memory` / 领域清单，把历史验证过的避坑红线与定量基线纳入设计，杜绝同类缺陷重演。
+2. **禁止盲从旧 Skill**：既有经验只保下限、不锁上限。每次新项目或重大改版都要结合最新模型能力、引擎特性与更高品质目标，主动探索更先进的美术管线、渲染分层、架构或工具链做法。
 
-## 2. 项目优化 / 技术升级后：仅回流已实证的成功案例
+## 2. 交付汇报前（自测闸门）
+
+- 每次功能迭代或缺陷修复完成后、汇报用户前，必须按 `game-qa-verification` 执行对应引擎的自测清单（`references/self-check-pixi.md` 或 `references/self-check-unity.md`），补跑编译/单测/CDN 核对及实机或 Unity MCP 验收。
+
+## 3. 项目优化 / 技术升级后（实证回流）
 
 1. 凡任意项目完成画质、UI、手感、音频、架构、存档、构建或合规方面的显著技术升级，或排查解决高频/高耗时深坑，且**已通过实机运行与用户验收确认效果优于旧方案**时，主动检查 `/Users/rosa/rosa_games/dev-skill` 是否需要新增、升级或替代旧内容。
 2. 回流时只沉淀**跨项目通用方法论、定量参数、Shader/脚本配方与检查清单**，剔除具体单项目业务耦合。

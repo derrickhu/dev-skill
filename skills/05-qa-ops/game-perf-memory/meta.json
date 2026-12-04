@@ -4,8 +4,8 @@
   "category": "qa-ops",
   "kind": "capability_uplift",
   "lifecycle": "active",
-  "version": "1.0.0",
-  "summary": "小游戏启动耗时、掉帧、DrawCall 合批、图集、ASTC 显存与 GC 尖刺排查优化",
+  "version": "1.1.0",
+  "summary": "小游戏启动/过场提速、并发限流、常驻保活防闪、DrawCall 合批、ASTC 显存与 60FPS GC 调优",
   "keywords": [
     "性能优化",
     "内存优化",
@@ -38,6 +38,6 @@
       "art-quality-over-package-size.mdc"
     ]
   },
-  "last_audited": "2026-12-01",
+  "last_audited": "2026-12-04",
   "owner": "dk-studio"
 }

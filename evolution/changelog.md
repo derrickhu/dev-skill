@@ -1,5 +1,13 @@
 # Skill 研发体系演进日志
 
+## 2026-12-04 — v1.5.0 打通 Antigravity 原生挂载、补齐双引擎开发前防坑与交付前自测门禁，并回流 Pixi 性能/显存/加载实战经验
+
+- **原生打通 Antigravity 技能发现**：新增 `~/.gemini/config/skills.json`，将 `dev-skill/skills/` 下全部 7 个活跃层级（30 个活跃 Skill，排除 `99-archive`）零拷贝直接挂载至 Antigravity 渐进披露体系，实现 Cursor 与 Antigravity 共享单一真源。
+- **`05-qa-ops/game-qa-verification`**（v1.2.0）：新增分引擎开发前防坑与交付前自测门禁清单 [`references/self-check-pixi.md`](../skills/05-qa-ops/game-qa-verification/references/self-check-pixi.md) 与 [`references/self-check-unity.md`](../skills/05-qa-ops/game-qa-verification/references/self-check-unity.md)，将「仅查构建通过」升级为「设计前防坑 + 静态扫雷 + 性能/显存/并发/生命周期/实机视觉全量自测」。
+- **`02-engine/unity-tuanjie`**（v1.3.0）：对称补齐 [`references/pitfalls.md`](../skills/02-engine/unity-tuanjie/references/pitfalls.md)，按编译导出、WebGL/WASM GC 与显存、UI/TMP 双分辨率、视觉/音频/活服汇总高频踩坑对照表。
+- **`02-engine/pixijs-ts-minigame`**（v1.2.0）与 **`05-qa-ops/game-perf-memory`**（v1.1.0）：回流 `jiancai-rosa` 实证验证的 7 类高复用 Pixi 工程规范——60 FPS `ticker` 禁状态迁移深拷贝与 `WeakSet` 快路径、禁每帧 `Graphics.clear()` 重建与微纹理合批、常驻主场景及高频固定页底壳 `keepPaths` 保活 + 闲时分帧预热防闪兜底、新增大场景统一进离场回收并清切片缓存、过场最小首屏阻塞集 + 全局 `downloadFile` 并发信号量（≤6）防撞微信 10 连接限制、复用容器 `onExit` 先摘除防 `_parentID` 空指针、以及 `128×128` 逐像素高斯 `Texture.fromBuffer`（`PMA+LINEAR`）柔光配方。
+- **`rules/dev-skill-flywheel.mdc`**：明确「开工前查引擎 `pitfalls.md` → 交付前走分引擎 `self-check` → 实证后回流 `dev-skill`」三段式闭环。
+
 ## 2026-12-03 — v1.4.0 回流 `mori-rosa` 商业化画面、UI/TMP、Unity MCP、音频、云存档与软著实战经验
 
 遵循 Context Budget 红线（保持活跃顶层 Skill 28/28 不膨胀），将 `mori-rosa`（《末日囤货狂》）全周期实机改造中验证有效的方法论精准下沉至 6 个既有 Skill 的 `references/` 与主文档，并正式关闭演化项 **`EV-003`**：

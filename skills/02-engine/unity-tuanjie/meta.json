@@ -4,8 +4,8 @@
   "category": "engine",
   "kind": "studio_workflow",
   "lifecycle": "active",
-  "version": "1.2.0",
-  "summary": "团结/Unity 2022.3 C#、ArtCdn、无头编检、Unity MCP Play Mode 截图验收与微信认证标识规范",
+  "version": "1.3.0",
+  "summary": "团结/Unity 2022.3 C#、ArtCdn、踩坑速查、无头编检、Unity MCP Play Mode 截图验收与微信认证标识规范",
   "keywords": [
     "unity",
     "团结",
@@ -53,6 +53,6 @@
       "art-quality-over-package-size.mdc"
     ]
   },
-  "last_audited": "2026-12-03",
+  "last_audited": "2026-12-04",
   "owner": "dk-studio"
 }

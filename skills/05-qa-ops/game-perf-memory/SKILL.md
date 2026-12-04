@@ -15,10 +15,11 @@ description: >-
 
 | 现象 | 优先排查方向 |
 |---|---|
-| **首屏加载慢** | 主包/首屏同步加载了非首屏资源；把关卡大图、非首发角色动画和 BGM 拆出首屏，改为按局异步加载 |
-| **战斗中规律性掉帧（GC 尖刺）** | `Update`/ticker 中高频 `new` 对象、LINQ、闭包、每帧重建 `PIXI.Text` 或飘字节点 → 全部改对象池与节流更新 |
-| **同屏单位多时 GPU/渲染瓶颈** | DrawCall 过高、未合批、透明大面积叠层（Overdraw）→ 合并图集（SpriteAtlas / Spritesheet）、减少每帧动态遮罩与滤镜 |
-| **手机真机闪退 / 内存爆** | 纹理未压 ASTC、换局未卸载旧 AssetBundle / 未 `destroy` 废弃 BaseTexture → Unity 微信统一 ASTC 4x4 + 换局卸载 `ArtPack`；PixiJS 显式清理场景纹理 |
+| **首屏 / 切场景过场加载慢** | 阻塞清单塞进了非首屏资产（仓库/商店/局内小游戏大图），或 `wx.downloadFile` 无全局并发上限撞穿微信 10 连接限制引发重试风暴 → 过场只等首屏可见图，次级资产后台静默落盘，下载层加全局并发信号量（≤6）；转场去掉重型每帧 Stencil Mask 改轻淡出 |
+| **切回主场景 / 开常驻页先闪兜底图** | 主房间或高频固定弹窗底壳未进常规切场景 `keepPaths` 保活，被 LRU 反复卸载重解码 → 常规切换保活当前主场景与核心常驻页底壳并闲时分帧预热，仅在系统 `onMemoryWarning` 时强回收 |
+| **运行中规律性掉帧（GC 尖刺）** | `Update`/`ticker` 中高频 `new` 对象、LINQ、闭包、每帧调用状态迁移/深拷贝、每帧 `Graphics.clear()` 重建顶点、每帧新建 `PIXI.Text` → 全部改缓存/对象池、白底单次绘制改 `tint/alpha`、稳态早退与物理子步惰性分配 |
+| **同屏单位/特效多时 GPU 瓶颈** | DrawCall 过高、未合批、透明大面积叠层、几十个独立 `Graphics` 星点/光晕 → 合并图集或共享微型程序纹理合批为 1 DrawCall；柔光用 `128×128` 逐像素高斯 `Texture.fromBuffer`（`PMA+LINEAR`）替代多层矢量圆 |
+| **手机真机闪退 / 内存爆** | 纹理未压 ASTC、换局未卸载旧 AssetBundle / 新增场景大图漏进 Pixi `isTransientLargeSceneAsset` 或未清切片子纹理缓存 → Unity 微信统一 ASTC 4x4 + 换局卸载 `ArtPack`；PixiJS 新场景一律注册离场卸载并在 `onExit` 释放衍生引用 |
 | **TapTap / 弱机黑屏或显存超限** | DPR 过高或 framebuffer 超长边 → 限制 DPR ≤ 2、framebuffer 最长边 ≤ 2560、关掉抗锯齿与模板缓冲 |
 
 ## 2. 调优验证闭环
